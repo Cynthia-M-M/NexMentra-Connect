@@ -4,7 +4,7 @@
 
 > **SDG alignment:** The product explores themes related to UN Sustainable Development Goal 4 (Quality Education) and Goal 8 (Decent Work and Economic Growth). It is a prototype, not a claim of measurable impact.
 >
-> **Project owner:** Cynthia M. M.
+> **Project owner:** Cynthia Moraa Mogaka
 > **Name status:** “NexMentra Connect” is a proposed name pending official clearance; no registration or trademark is claimed.
 
 ## Live links
@@ -19,10 +19,8 @@ The API health endpoint returns HTTP 200; the frontend root and `/login` return 
 
 ## Presentation links
 
-- **Pitch deck:** `[Add Google Slides, Canva, or PowerPoint link before submission]`
-- **Video demo (Tella/Loom):** `[Add shareable video link before submission]`
-
-Keep the deck and recording free of credentials, database connection strings, and personal data.
+- **Pitch deck:** [Open the Canva pitch deck](https://canva.link/6wuk5a3wbknbts4)
+- **Video demo:** [Watch the NexMentra Connect walkthrough](https://app.heygen.com/videos/nexmentra-connect-founder-product-walkthrough-066736fba1ac0a63c3fd094d120db6e4)
 
 ## The problem and product idea
 
@@ -69,13 +67,17 @@ React static build ── Render static site
 
 ## Screenshots
 
-Add current screenshots from the deployed app before submission. Suggested captures:
+These captures are from the deployed app:
 
-- Landing page
-- Mentor discovery
-- Learner dashboard after sign-in
+### Registration
 
-Store approved captures under `docs/screenshots/` and link them here. Do not include account credentials or private data in screenshots.
+![NexMentra Connect registration page](./docs/screenshots/registration.png)
+
+### Sign in
+
+![NexMentra Connect sign-in page](./docs/screenshots/sign-in.png)
+
+The hosted database is not seeded with sample mentor or learner records. Do not include account credentials or private data in screenshots.
 
 ## Run locally
 
@@ -146,5 +148,3 @@ Render's free web service can sleep after inactivity and take about a minute to 
 - [Deployment record](./DEPLOYMENT.md)
 - [Individual contribution log](./CONTRIBUTIONS.md)
 - [Engineering playbook](./docs/ENGINEERING_PLAYBOOK.md)
-
-Before submission, replace the presentation placeholders, add screenshots, and review the contribution log for accuracy.
