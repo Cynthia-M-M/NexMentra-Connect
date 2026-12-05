@@ -15,6 +15,8 @@ services:
         generateValue: true
       - key: JWT_EXPIRES_IN
         value: 1d
+      - key: WEB_ORIGIN
+        value: https://nexmentra-connect-web.onrender.com
 
   - type: web
     name: nexmentra-connect-web
