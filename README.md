@@ -72,4 +72,4 @@ From `apps/api`, run `npm test` and `npm run test:e2e`. From the project root, `
 
 **GitHub:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect) (public repository; `main` branch pushed).
 
-No deployment has been performed; there is no live deployment URL yet. For deployment, configure a managed PostgreSQL database, set API secrets, migrate the database, deploy the API and static frontend, configure the frontend `VITE_API_URL`, and verify health and a key user workflow.
+No deployment has been performed. The [Render Blueprint](./render.yaml) defines a free API service and static frontend; create a Neon PostgreSQL database separately and set its direct connection string as the Render `DATABASE_URL` secret. After both services are created, set the API's `WEB_ORIGIN` to the frontend's Render URL. Render's free API sleeps after 15 minutes without traffic, and its free PostgreSQL databases expire after 30 days, so this configuration uses Neon Free for the demo database. This setup is for a capstone demo, not production user data.

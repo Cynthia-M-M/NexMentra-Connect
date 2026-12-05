@@ -164,7 +164,9 @@ Suggested release gate: clean dependency install → Prisma generation and schem
 
 ## 8. Deployment and growth path
 
-There is no deployment yet. A sensible next deployment shape is a static frontend host, a separately hosted NestJS API, and a managed PostgreSQL database. The API URL, allowed web origin, JWT secret, and database connection should be configured per environment. Run a reviewed migration before serving traffic, then verify `/health`, authentication, and a minimal learner workflow.
+There is no deployment yet. The initial demo target is a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is created separately. Configure its direct connection string as the API's `DATABASE_URL` secret, let `prisma migrate deploy` apply the committed migrations, then set `WEB_ORIGIN` to the deployed frontend origin. Verify `/health`, authentication, and a minimal learner workflow before sharing the demo.
+
+This hosting shape is for a capstone demo only. Render Free web services sleep after 15 minutes of inactivity and can take about a minute to resume; Neon Free compute scales to zero after inactivity and has usage limits. Render Free PostgreSQL is not used because those databases expire after 30 days. Do not store real user or sensitive data on this prototype.
 
 If usage grows, consider pagination and query/index review, connection pooling, structured logs and metrics, backup/restore drills, rate limits, email/notification providers, and a background queue for asynchronous work. These are future design options—not current features.
 
