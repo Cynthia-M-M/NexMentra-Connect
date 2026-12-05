@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document status | Prototype design, aligned to the current source tree |
-| Product status | Local MVP; core API workflow verified against local PostgreSQL; browser acceptance testing and deployment remain pending |
+| Product status | MVP deployed on Render; core API workflow verified locally; live HTTP health, frontend routing, and CORS checks passed; remote auth and accessibility testing remain pending |
 | Author, product owner, and engineer | Cynthia M. M. |
 | Name status | “NexMentra Technologies” and “NexMentra Connect” are proposed names pending official clearance. No registration or trademark is claimed. |
 
@@ -158,13 +158,13 @@ The repository includes API unit and HTTP-level test commands and a combined pro
 | Prisma generation/schema/migrations | Client generation and schema validation passed; the initial migration was applied to local PostgreSQL. |
 | Live database smoke test | Passed one local workflow: learner and mentor sign-in, mentor search, request acceptance, session creation, goal progress persistence, and administrator summary. Local demo data was used. |
 | Browser end-to-end and accessibility | Not yet verified. API smoke testing does not validate the rendered UI or accessibility. |
-| Public deployment / live demo | Not deployed; no URL is available yet. |
+| Public deployment / live demo | Live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). Health returned HTTP 200, frontend `/` and `/login` returned HTTP 200, and frontend-origin CORS preflight returned HTTP 204. Remote authentication and accessibility remain unverified. |
 
 Suggested release gate: clean dependency install → Prisma generation and schema validation → API unit/e2e tests → web lint/build → database-backed smoke test → browser workflow test → secrets/deployment review. Record command output and environment in the final submission rather than claiming checks that have not run.
 
 ## 8. Deployment and growth path
 
-There is no deployment yet. The initial demo target is a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is created separately. Configure its direct connection string as the API's `DATABASE_URL` secret, let `prisma migrate deploy` apply the committed migrations, then set `WEB_ORIGIN` to the deployed frontend origin. Verify `/health`, authentication, and a minimal learner workflow before sharing the demo.
+The demo is live on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. The hosted database was not seeded; remote registration/login, a learner workflow, and accessibility still need browser-level verification before treating the demo as fully accepted.
 
 This hosting shape is for a capstone demo only. Render Free web services sleep after 15 minutes of inactivity and can take about a minute to resume; Neon Free compute scales to zero after inactivity and has usage limits. Render Free PostgreSQL is not used because those databases expire after 30 days. Do not store real user or sensitive data on this prototype.
 
@@ -176,6 +176,7 @@ If usage grows, consider pagination and query/index review, connection pooling, 
 - **Product:** NexMentra Connect, proposed name pending official clearance.
 - **Version:** MVP prototype.
 - **GitHub repository:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect), public; the `main` branch is pushed.
-- **Live deployment:** Not deployed.
+- **Live frontend:** [nexmentra-connect-web.onrender.com](https://nexmentra-connect-web.onrender.com).
+- **Live API health:** [nexmentra-connect-api.onrender.com/health](https://nexmentra-connect-api.onrender.com/health).
 
-Keep the repository and deployment links marked pending until they exist and can be opened by the intended audience.
+The free-tier deployment is suitable for the capstone demo only; do not use it for real or sensitive user data.

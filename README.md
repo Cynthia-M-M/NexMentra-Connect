@@ -43,9 +43,9 @@ Web: http://localhost:5173
 
 ## Local implementation status
 
-The API is implemented to persist application records in PostgreSQL through Prisma. Local API build, unit/e2e tests, schema validation, migration, and a core database-backed API smoke workflow have passed. The frontend uses route-level lazy loading; its largest emitted JavaScript chunk is 302.90 kB (previously 527.71 kB). Browser acceptance/accessibility testing and public deployment remain pending. Password recovery intentionally returns an explicit "not configured" response; set up and verify an email provider before advertising that feature. The UI is learner-focused; the admin API currently exposes a summary only, and resources/opportunities have read-only API routes.
+The API is implemented to persist application records in PostgreSQL through Prisma. Local API build, unit/e2e tests, schema validation, migration, and a core database-backed API smoke workflow have passed. The frontend uses route-level lazy loading; its largest emitted JavaScript chunk is 302.90 kB (previously 527.71 kB). The public demo is deployed on Render; the frontend, login route, API health endpoint, and frontend-origin CORS preflight have been checked. Full remote authentication, accessibility, and browser acceptance testing remain pending. Password recovery intentionally returns an explicit "not configured" response; set up and verify an email provider before advertising that feature. The UI is learner-focused; the admin API currently exposes a summary only, and resources/opportunities have read-only API routes.
 
-The demo accounts below are created by the seed script only. Change their passwords and all local database/JWT credentials before any public deployment. The sample `example.com` resource links are placeholders, not endorsed or verified programs.
+The demo accounts below are created by the local seed script only; the hosted database was not seeded, so these accounts are not available on the public demo. The sample `example.com` resource links are placeholders, not endorsed or verified programs.
 
 ### Demo accounts
 
@@ -72,4 +72,6 @@ From `apps/api`, run `npm test` and `npm run test:e2e`. From the project root, `
 
 **GitHub:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect) (public repository; `main` branch pushed).
 
-No deployment has been performed. The [Render Blueprint](./render.yaml) defines a free API service and static frontend; create a Neon PostgreSQL database separately and set its direct connection string as the Render `DATABASE_URL` secret. After both services are created, set the API's `WEB_ORIGIN` to the frontend's Render URL. Render's free API sleeps after 15 minutes without traffic, and its free PostgreSQL databases expire after 30 days, so this configuration uses Neon Free for the demo database. This setup is for a capstone demo, not production user data.
+**Live demo:** [Frontend](https://nexmentra-connect-web.onrender.com) · [API health](https://nexmentra-connect-api.onrender.com/health)
+
+The [Render Blueprint](./render.yaml) deploys the API and static frontend; Neon Free provides PostgreSQL. The API health check returned HTTP 200, the frontend and `/login` route returned HTTP 200, and a browser-origin CORS preflight returned HTTP 204. The database connection is stored as Render's private `DATABASE_URL`; the Blueprint sets `WEB_ORIGIN` to the deployed frontend. Do not run the seed script against the hosted database. Render's free API sleeps after 15 minutes without traffic and can take about a minute to resume; Neon Free compute scales to zero and has usage limits. This is a capstone demo, not a production service for real or sensitive user data.
