@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nexmentra
+      POSTGRES_USER: nexmentra
+      POSTGRES_PASSWORD: nexmentra
+    ports:
+      - "5432:5432"
+    volumes:
+      - nexmentra-postgres:/var/lib/postgresql/data
+volumes:
+  nexmentra-postgres:
+

@@ -1,0 +1,13 @@
+{
+  "name": "nexmentra-connect",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix apps/api run start:dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",
+    "test": "npm --prefix apps/api run test",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:seed": "npm --prefix apps/api run prisma:seed"
+  }
+}
