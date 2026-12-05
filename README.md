@@ -70,4 +70,6 @@ From `apps/api`, run `npm test` and `npm run test:e2e`. From the project root, `
 
 ## Deployment
 
-No deployment has been performed. This local Git repository has no remote configured; confirm the exact GitHub destination before pushing. There is no live deployment URL yet. For deployment, configure a managed PostgreSQL database, set API secrets, migrate the database, deploy the API and static frontend, configure the frontend `VITE_API_URL`, and verify health and a key user workflow.
+**GitHub:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect) (public repository; `main` branch pushed).
+
+No deployment has been performed; there is no live deployment URL yet. For deployment, configure a managed PostgreSQL database, set API secrets, migrate the database, deploy the API and static frontend, configure the frontend `VITE_API_URL`, and verify health and a key user workflow.

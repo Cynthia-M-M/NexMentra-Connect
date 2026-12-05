@@ -5,7 +5,7 @@
 
 ## 1. Recommended next steps
 
-1. **Source control:** this workspace now has a local Git repository. Configure a remote only after confirming the exact GitHub destination and visibility.
+1. **Source control:** this workspace has a local Git repository linked to the confirmed public GitHub repository; the `main` branch is pushed.
 2. **Create evidence-bearing commits:** the baseline, route-splitting change, and capstone documentation are kept as separate, reviewable commits. Do not backdate or fabricate a history.
 3. **Verify the API:** locally completed—dependencies installed, Prisma Client generated, schema validated, build and tests passed, migrations applied, and a seeded database-backed smoke test passed. Repeat in CI or on a clean environment before submission.
 4. **Verify the UI:** lint/build and browser smoke checks passed for landing, mentor discovery, login/dashboard, resources, and opportunities. Still walk through the complete learner workflow and error states in a repeatable browser test, and complete accessibility checks.
@@ -29,7 +29,7 @@ Do not install extra tooling until the repository needs it. Prefer the existing 
 
 ## 3. Commit history and next steps
 
-The current history records work performed in this workspace: an application baseline, a route-level lazy-loading optimization, and capstone documentation. Do not add commits for tests, CI, or deployment steps until those changes have actually been implemented and verified. Keep future commits focused and use a pull request if the confirmed GitHub workflow supports it.
+The history records work performed in this workspace: an application baseline, a route-level lazy-loading optimization, capstone documentation, and the final verified repository-status update. Do not add commits for tests, CI, or deployment steps until those changes have actually been implemented and verified. Keep future commits focused and use a pull request if the confirmed GitHub workflow supports it.
 
 ## 4. Agent prompts
 
@@ -62,5 +62,5 @@ Give agents bounded, non-overlapping tasks. Share the project files they need, n
 - [ ] Authorization tests cover cross-user and cross-role access.
 - [x] Known prototype limitations and security follow-ups are visible in docs.
 - [ ] Demo is rehearsed and has a clearly labeled fallback.
-- [ ] Confirm the exact GitHub remote before pushing; deployment links must be real, accessible, and verified before inclusion.
+- [x] Confirm the exact GitHub remote and push `main`; verify any deployment link before including it.
 - [ ] No public push or cloud deployment occurs without the owner's approval.

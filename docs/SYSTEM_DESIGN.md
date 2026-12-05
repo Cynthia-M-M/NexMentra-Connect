@@ -173,7 +173,7 @@ If usage grows, consider pagination and query/index review, connection pooling, 
 - **Project author / owner / engineer:** Cynthia M. M.
 - **Product:** NexMentra Connect, proposed name pending official clearance.
 - **Version:** MVP prototype.
-- **GitHub repository:** No remote is configured for this local checkout; confirm the exact destination before pushing.
+- **GitHub repository:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect), public; the `main` branch is pushed.
 - **Live deployment:** Not deployed.
 
 Keep the repository and deployment links marked pending until they exist and can be opened by the intended audience.

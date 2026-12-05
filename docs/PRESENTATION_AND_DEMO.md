@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Presenter / project author | Cynthia M. M. |
-| Project status | Local MVP; a core API workflow is verified against local PostgreSQL. Do not present a public GitHub repository or deployment URL until verified. |
+| Project status | Local MVP; a core API workflow is verified against local PostgreSQL. The public GitHub repository is available; no deployment URL exists yet. |
 | Name status | NexMentra Connect is a proposed name pending official clearance. |
 
 ## 1. The story
@@ -81,5 +81,5 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 - A real deployment link only after deployment and a health/workflow check.
 - Optional short demo recording captured with Tella or Loom; review it for secrets, private data, and unsupported claims before sharing.
 
-- **GitHub:** Pending; no verified public NexMentra repository yet.
+- **GitHub:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect) (public; `main` branch pushed).
 - **Live demo:** Pending; not deployed.
