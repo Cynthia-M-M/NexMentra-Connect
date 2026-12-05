@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document status | Prototype design, aligned to the current source tree |
-| Product status | MVP deployed on Render; core API workflow verified locally; live HTTP health, frontend routing, and CORS checks passed; remote auth and accessibility testing remain pending |
+| Product status | MVP deployed on Render; core API workflow verified locally; live HTTP health, frontend routing, CORS, registration, login, and authenticated profile checks passed; full browser workflow and accessibility testing remain pending |
 | Author, product owner, and engineer | Cynthia M. M. |
 | Name status | “NexMentra Technologies” and “NexMentra Connect” are proposed names pending official clearance. No registration or trademark is claimed. |
 
@@ -134,7 +134,7 @@ Browser ── Bearer token + request ──> JWT guard ── account status/ro
 
 The prototype has useful foundations—password hashing, environment-configured JWT secret, request validation, account-status checks, role guards, and ownership checks—but it is not ready for public users.
 
-Before any public deployment:
+Before accepting real or sensitive user data:
 
 1. Replace local credentials; store secrets in a managed secret store, never in the repository.
 2. Use HTTPS and a narrowly configured production CORS origin.
@@ -158,13 +158,13 @@ The repository includes API unit and HTTP-level test commands and a combined pro
 | Prisma generation/schema/migrations | Client generation and schema validation passed; the initial migration was applied to local PostgreSQL. |
 | Live database smoke test | Passed one local workflow: learner and mentor sign-in, mentor search, request acceptance, session creation, goal progress persistence, and administrator summary. Local demo data was used. |
 | Browser end-to-end and accessibility | Not yet verified. API smoke testing does not validate the rendered UI or accessibility. |
-| Public deployment / live demo | Live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). Health returned HTTP 200, frontend `/` and `/login` returned HTTP 200, and frontend-origin CORS preflight returned HTTP 204. Remote authentication and accessibility remain unverified. |
+| Public deployment / live demo | Live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). Health returned HTTP 200, frontend `/` and `/login` returned HTTP 200, frontend-origin CORS preflight returned HTTP 204, and live API registration, login, and authenticated profile lookup passed. Full browser workflow and accessibility remain unverified. |
 
 Suggested release gate: clean dependency install → Prisma generation and schema validation → API unit/e2e tests → web lint/build → database-backed smoke test → browser workflow test → secrets/deployment review. Record command output and environment in the final submission rather than claiming checks that have not run.
 
 ## 8. Deployment and growth path
 
-The demo is live on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. The hosted database was not seeded; remote registration/login, a learner workflow, and accessibility still need browser-level verification before treating the demo as fully accepted.
+The demo is live on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. Live API registration, login, and authenticated profile lookup passed with a learner smoke-test account. The hosted database was not seeded; a complete browser learner workflow and accessibility testing remain outstanding.
 
 This hosting shape is for a capstone demo only. Render Free web services sleep after 15 minutes of inactivity and can take about a minute to resume; Neon Free compute scales to zero after inactivity and has usage limits. Render Free PostgreSQL is not used because those databases expire after 30 days. Do not store real user or sensitive data on this prototype.
 
