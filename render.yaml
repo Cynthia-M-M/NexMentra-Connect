@@ -17,8 +17,9 @@ services:
       - key: JWT_EXPIRES_IN
         value: 1d
 
-  - type: static
+  - type: web
     name: nexmentra-connect-web
+    runtime: static
     rootDir: apps/web
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
