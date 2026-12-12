@@ -10,6 +10,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Landing = lazy(() => import('./pages/Landing'));
 const MentorDiscovery = lazy(() => import('./pages/MentorDiscovery'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Profile = lazy(() => import('./pages/Profile'));
 const Recovery = lazy(() => import('./pages/Recovery'));
 
 function roleFromToken(token: string): Role | undefined {
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/register" element={<Auth mode="register" />} />
         <Route path="/password-recovery" element={<Recovery />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/mentors" element={<MentorDiscovery />} />
         <Route path="/resources" element={<Catalogue type="resources" />} />
         <Route path="/opportunities" element={<Catalogue type="opportunities" />} />

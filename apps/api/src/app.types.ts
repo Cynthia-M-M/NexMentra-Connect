@@ -1,5 +1,6 @@
 import { AccountStatus, GoalStatus, RequestStatus, Role, SessionStatus } from '@prisma/client';
 import {
+  ArrayMaxSize,
   IsArray,
   IsDateString,
   IsEmail,
@@ -172,6 +173,13 @@ export class UpdateProfileDto {
   @IsArray()
   @IsString({ each: true })
   availability?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(30)
+  @IsString({ each: true })
+  @MaxLength(80, { each: true })
+  skills?: string[];
 }
 
 export class UpdateAccountStatusDto {

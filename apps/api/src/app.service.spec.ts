@@ -13,6 +13,15 @@ describe('AppService mentorship workflow', () => {
       findMany: vi.fn(),
       update: vi.fn(),
     },
+    profile: {
+      upsert: vi.fn(),
+      findUniqueOrThrow: vi.fn(),
+    },
+    skill: {
+      deleteMany: vi.fn(),
+      createMany: vi.fn(),
+    },
+    $transaction: vi.fn(),
     mentorshipRequest: {
       findUnique: vi.fn(),
       update: vi.fn(),
@@ -31,6 +40,7 @@ describe('AppService mentorship workflow', () => {
 
   beforeEach(async () => {
     vi.resetAllMocks();
+    prisma.$transaction.mockImplementation((callback) => callback(prisma));
     const module = await Test.createTestingModule({
       providers: [
         AppService,
@@ -255,5 +265,27 @@ describe('AppService mentorship workflow', () => {
       { status: AccountStatus.PENDING },
     )).rejects.toBeInstanceOf(BadRequestException);
     expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+
+  it('updates mentor skills atomically and normalizes duplicate skill names', async () => {
+    prisma.profile.upsert.mockResolvedValue({ id: 'profile-1' });
+    prisma.profile.findUniqueOrThrow.mockResolvedValue({
+      id: 'profile-1',
+      skills: [{ name: 'React' }, { name: 'Mentoring' }],
+    });
+
+    await expect(service.updateProfile(
+      { sub: 'mentor-1', role: Role.MENTOR },
+      { displayName: 'Mentor', skills: [' React ', 'React', 'Mentoring'] },
+    )).resolves.toMatchObject({ skills: [{ name: 'React' }, { name: 'Mentoring' }] });
+
+    expect(prisma.skill.deleteMany).toHaveBeenCalledWith({ where: { profileId: 'profile-1' } });
+    expect(prisma.skill.createMany).toHaveBeenCalledWith({
+      data: [
+        { profileId: 'profile-1', name: 'React', normalizedName: 'react' },
+        { profileId: 'profile-1', name: 'Mentoring', normalizedName: 'mentoring' },
+      ],
+      skipDuplicates: true,
+    });
   });
 });

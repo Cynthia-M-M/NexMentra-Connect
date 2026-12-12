@@ -23,7 +23,7 @@ export default function MentorDiscovery() {
   const [error, setError] = useState('');
   const [requestMessage, setRequestMessage] = useState('');
   const expertiseOptions = [...new Set(mentors.flatMap((mentor) =>
-    mentor.skills.map((skill) => skill.category).filter((category): category is string => Boolean(category)),
+    mentor.skills.map((skill) => skill.category ?? skill.name).filter(Boolean),
   ))].sort((a, b) => a.localeCompare(b));
   const countryOptions = [...new Set(mentors.map((mentor) => mentor.country).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b));
@@ -31,7 +31,9 @@ export default function MentorDiscovery() {
     const matchesSearch = `${mentor.displayName} ${mentor.skills.map((skill) => skill.name).join(' ')}`
       .toLowerCase()
       .includes(search.trim().toLowerCase());
-    const matchesExpertise = !expertise || mentor.skills.some((skill) => skill.category === expertise);
+    const matchesExpertise = !expertise || mentor.skills.some(
+      (skill) => (skill.category ?? skill.name) === expertise,
+    );
     const matchesCountry = !country || mentor.country === country;
     return matchesSearch && matchesExpertise && matchesCountry;
   });

@@ -29,6 +29,7 @@ Finding career advice, arranging mentorship, and following through on goals are 
 ## Core functionality
 
 - Learner and mentor account registration and sign-in
+- Self-service profiles with mentor skills, location, and availability editing
 - Mentor search with name/skill text matching and expertise/location filters
 - Learner mentorship requests with a mentor dashboard for accepting or declining
 - Session scheduling for accepted requests, shared notes/takeaways, and completion tracking
@@ -150,9 +151,9 @@ npm --prefix apps/web run lint
 npm run build
 ```
 
-The current local checks passed: 14 API service/unit tests, 3 HTTP-level tests, API lint/build, and web lint/build. Service tests cover request ownership, goal ownership, future session scheduling, session notes, completion, participant access, and admin account safeguards. HTTP-level tests use mocked Prisma/JWT dependencies; they are not database-backed end-to-end tests. Manual local browser testing verified learner/mentor workflows and admin account suspension/reactivation; mentor filters, catalogue filters, goal-linked sessions, notes/completion, and mentor visibility of linked progress were also checked. Automated browser tests and a full accessibility review remain outstanding.
+The current local checks passed: 15 API service/controller tests, 3 HTTP-level tests, API lint/build, and web lint/build. Service tests cover request ownership, goal ownership, future session scheduling, session notes, completion, participant access, admin account safeguards, and profile skill persistence. HTTP-level tests use mocked Prisma/JWT dependencies; they are not database-backed end-to-end tests. Manual local browser testing verified learner/mentor workflows and admin account suspension/reactivation; mentor filters, catalogue filters, goal-linked sessions, notes/completion, and mentor visibility of linked progress were also checked. Automated browser tests and a full accessibility review remain outstanding.
 
-The updated source is pushed to `main`, but Render is still serving the earlier build. Deploy the API first so its additive migration runs, then deploy the frontend; verify both services before presenting the new workflows.
+The mentorship and admin workflows were deployed to Render from commit `1b61e17` and production health/API routes were verified. The profile editor in the current source has not yet been pushed or deployed. After publishing it, deploy the API and frontend from the same commit, then verify the live profile save and mentor discovery workflow. The hosted database is not seeded; create demo accounts through registration and update a mentor profile before demonstrating discovery.
 
 ## Deployment
 

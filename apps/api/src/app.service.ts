@@ -106,18 +106,35 @@ export class AppService {
   }
 
   async updateProfile(actor: Actor, input: UpdateProfileDto) {
-    return this.prisma.profile.upsert({
-      where: { userId: actor.sub },
-      create: {
-        userId: actor.sub,
-        displayName: input.displayName,
-        bio: input.bio,
-        country: input.country,
-        city: input.city,
-        interests: input.interests,
-        availability: input.availability,
-      },
-      update: input,
+    const { skills, ...profileInput } = input;
+    return this.prisma.$transaction(async (transaction) => {
+      const profile = await transaction.profile.upsert({
+        where: { userId: actor.sub },
+        create: { userId: actor.sub, ...profileInput },
+        update: profileInput,
+      });
+
+      if (skills !== undefined) {
+        const normalizedSkills = [...new Set(
+          skills.map((skill) => skill.trim()).filter(Boolean),
+        )];
+        await transaction.skill.deleteMany({ where: { profileId: profile.id } });
+        if (normalizedSkills.length) {
+          await transaction.skill.createMany({
+            data: normalizedSkills.map((name) => ({
+              profileId: profile.id,
+              name,
+              normalizedName: name.toLowerCase(),
+            })),
+            skipDuplicates: true,
+          });
+        }
+      }
+
+      return transaction.profile.findUniqueOrThrow({
+        where: { id: profile.id },
+        include: { skills: true },
+      });
     });
   }
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document status | Prototype design, aligned to the current source tree |
-| Product status | MVP deployed on Render; commit `22eedab` adds mentor review, goal-linked sessions, session notes/completion, and admin oversight; a manual local browser workflow passed; Render is still serving the earlier build; automated browser and accessibility testing remain pending |
+| Product status | Mentorship/admin workflow release deployed on Render from `1b61e17`; current source adds self-service profile/skill editing, pending a new deployment; automated browser and accessibility testing remain pending |
 | Author, product owner, and engineer | Cynthia M. M. |
 | Name status | “NexMentra Technologies” and “NexMentra Connect” are proposed names pending official clearance. No registration or trademark is claimed. |
 
@@ -35,6 +35,7 @@ The resources and opportunities catalogues are supporting discovery experiences;
 ### In scope
 
 - Responsive browser UI for landing, authentication, mentor discovery, learner dashboard, goals, sessions, resources, and opportunities.
+- Self-service profile editing for display name, biography, location, skills, and availability; mentor skills feed discovery filters.
 - Role-specific mentor request review and session views; learner session scheduling and goal tracking.
 - Search and category filters for catalogue entries, plus expertise and location filters for mentor discovery.
 - REST API with validation, JSON responses, and Swagger documentation.
@@ -111,7 +112,7 @@ The current controller exposes:
 |---|---|
 | Health | `GET /health` |
 | Authentication | `POST /auth/register`, `POST /auth/login`; recovery returns an explicit not-configured response |
-| Profiles | `GET /users/me`, `PATCH /profiles/me` |
+| Profiles | `GET /users/me`, `PATCH /profiles/me` (profile fields and mentor skills) |
 | Mentors | `GET /mentors`, `GET /mentors/:id` |
 | Requests | `GET /mentorship-requests`, `POST /mentorship-requests`, `PATCH /mentorship-requests/:id/status` |
 | Sessions | `GET /sessions`, `POST /sessions`, `PATCH /sessions/:id` (notes), `PATCH /sessions/:id/status` |

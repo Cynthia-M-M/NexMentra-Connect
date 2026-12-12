@@ -18,6 +18,6 @@ export default function Landing() {
       <div className="miniGrid"><Card><Text weight="semibold">3</Text><Text size={200}>Upcoming sessions</Text></Card><Card><Text weight="semibold">8</Text><Text size={200}>Skills in progress</Text></Card></div>
     </Card>
   </section>
-  <section className="featureBand"><Card><PeopleTeam24Regular/><Title2>Find your mentor</Title2><Text>Search by expertise, availability, and location.</Text></Card><Card><TargetArrow24Regular/><Title2>Track progress</Title2><Text>Turn career goals into clear milestones.</Text></Card><Card><BookOpen24Regular/><Title2>Grow with intention</Title2><Text>Explore resources and relevant opportunities.</Text></Card></section>
+  <section className="featureBand"><Card><PeopleTeam24Regular/><Title2>Find your mentor</Title2><Text>Search by skills and location.</Text></Card><Card><TargetArrow24Regular/><Title2>Track progress</Title2><Text>Turn career goals into clear milestones.</Text></Card><Card><BookOpen24Regular/><Title2>Grow with intention</Title2><Text>Explore resources and relevant opportunities.</Text></Card></section>
   </Shell>;
 }

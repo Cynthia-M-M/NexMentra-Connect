@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Presenter / project author | Cynthia M. M. |
-| Project status | Commit `22eedab` is pushed to `main`; a manual local two-role browser walkthrough passed. Render still serves the previous build, so deploy and verify the latest source before demonstrating those changes live. Automated browser and accessibility testing remain pending. |
+| Project status | The mentorship/admin workflow release is live on Render from `1b61e17`; the current source also adds profile/skill editing and needs a new deployment before that feature is shown live. Automated browser and accessibility testing remain pending. |
 | Name status | NexMentra Connect is a proposed name pending official clearance. |
 
 ## 1. The story
@@ -16,7 +16,7 @@ Personalize the opening only with details that are true for you. The technical s
 
 ## 2. Short pitch
 
-> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentor-reviewed requests, goal-linked sessions, and learner progress into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. Commit `22eedab` has passed service/HTTP tests, builds, and a manual local two-role browser walkthrough. Render still serves the earlier build; automated browser and accessibility testing remain.**
+> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentor-reviewed requests, goal-linked sessions, and learner progress into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The mentorship/admin workflows are deployed on Render; the latest profile editor is locally verified but awaits deployment. Automated browser and accessibility testing remain.**
 
 ## 3. Suggested presentation
 
@@ -47,8 +47,8 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 ### Before presenting
 
 - For the local walkthrough, start PostgreSQL, apply migrations, and seed only local demo data.
-- For the live walkthrough, follow [the deployment record](../DEPLOYMENT.md) and verify the API and frontend include commit `22eedab`; the hosted database is not seeded.
-- Use the private learner demo credentials or register a new account. Never show credentials, secrets, or personal data on screen.
+- For the live walkthrough, follow [the deployment record](../DEPLOYMENT.md) and verify the API and frontend include the latest intended release; the hosted database is not seeded.
+- Register a new demo account; the hosted database is not seeded. Never show credentials, secrets, or personal data on screen.
 - Confirm each step below against the actual running build. Keep a second browser tab on the API health response.
 - Prepare screenshots or a short recording as backup; do not imply a recording is a live deployment.
 
@@ -58,7 +58,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 2. Open mentor discovery and show the catalogue/search interface.
 3. Sign in as a learner and show the dashboard's requests, sessions, and goals.
 4. Demonstrate goal creation and a progress update; explain that the API updates the goal state with the recorded progress.
-5. Until Render is updated, use the locally verified build for the new workflow and do not imply that the old live site contains the mentor/admin UI or goal-linked sessions.
+5. Do not imply that the live site contains the profile editor until its deployment is verified. For mentor discovery, register a mentor and add skills through the profile page once the profile-editor release is live.
 6. Show the live API health endpoint. Use Swagger only in a local environment if it is available.
 7. Close with one honest limitation and the next validation step.
 
@@ -69,7 +69,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 - “The UI is a client of the API; route hiding is not my security boundary.”
 - “The API verifies the token and re-reads the account role/status before protected work.”
 - “Requests and sessions are relational records, so participant relationships and status transitions matter.”
-- “The live API registration, login, and profile lookup work. The pushed update adds mentor request decisions, admin account controls, goal-linked sessions, notes, and completion; a manual two-role browser walkthrough passed locally, but Render still serves the previous build.”
+- “The deployed release includes mentor request decisions, admin account controls, goal-linked sessions, notes, and completion. The profile editor is a newer source change and will be demonstrated live only after deployment verification.”
 - “Password recovery email is not configured, some resource links are examples, and the free-tier service may cold-start.”
 
 ## 6. Evidence to show or link

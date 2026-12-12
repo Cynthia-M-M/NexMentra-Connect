@@ -29,6 +29,7 @@ function Nav() {
         <Link to="/mentors" onClick={() => setMobileMenuOpen(false)}>Find mentors</Link>
         <Link to="/resources" onClick={() => setMobileMenuOpen(false)}>Resources</Link>
         <Link to="/opportunities" onClick={() => setMobileMenuOpen(false)}>Opportunities</Link>
+        {signedIn && <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>My profile</Link>}
       </nav>
       <div className="navActions">
         {signedIn
