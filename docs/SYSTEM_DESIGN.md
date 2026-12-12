@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document status | Prototype design, aligned to the current source tree |
-| Product status | MVP deployed on Render; latest local source adds mentor review, goal-linked sessions, and session notes/completion; a manual local two-role browser workflow passed; the latest source is not yet deployed; automated browser and accessibility testing remain pending |
+| Product status | MVP deployed on Render; commit `22eedab` adds mentor review, goal-linked sessions, session notes/completion, and admin oversight; a manual local browser workflow passed; Render is still serving the earlier build; automated browser and accessibility testing remain pending |
 | Author, product owner, and engineer | Cynthia M. M. |
 | Name status | “NexMentra Technologies” and “NexMentra Connect” are proposed names pending official clearance. No registration or trademark is claimed. |
 
@@ -160,13 +160,13 @@ The repository includes API unit and HTTP-level test commands and a combined pro
 | Prisma generation/schema/migrations | Client generation and schema validation passed; the session-goal migration was applied to local PostgreSQL. |
 | Database-backed feature workflow | Passed locally: registration, mentor acceptance, learner goal/progress, goal-linked session, mentor-visible progress, notes, and completion. |
 | Browser end-to-end and accessibility | Manual local browser workflow passed for learner/mentor features, admin account suspension/reactivation, mentor/catalogue filters, goals, sessions, notes, and completion. No automated browser suite or full accessibility audit exists yet. |
-| Public deployment / live demo | The existing deployment is live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). Earlier health, routing, CORS, registration, login, and profile checks passed. The current local workflow changes have not been deployed; hosted browser behavior for these new features is therefore unverified. |
+| Public deployment / live demo | The existing deployment is live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). After `22eedab` was pushed, health still returned HTTP 200 but the served frontend bundle and API Swagger document did not contain the new features. The latest source and migration are pushed but not deployed; follow [DEPLOYMENT.md](../DEPLOYMENT.md) before demonstrating them live. |
 
 Suggested release gate: clean dependency install → Prisma generation and schema validation → API unit/e2e tests → web lint/build → database-backed smoke test → browser workflow test → secrets/deployment review. Record command output and environment in the final submission rather than claiming checks that have not run.
 
 ## 8. Deployment and growth path
 
-The existing demo runs on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. Live API registration, login, and authenticated profile lookup passed with a learner smoke-test account. The hosted database was not seeded. The current local code and migration have not been deployed; local manual browser checks passed, but hosted behavior for the new features is unverified.
+The existing demo runs on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. Live API registration, login, and authenticated profile lookup passed with a learner smoke-test account. The hosted database was not seeded. Commit `22eedab` is pushed to `main`, but Render still serves the earlier app; local manual browser checks passed, while hosted behavior for new features is not yet verified.
 
 This hosting shape is for a capstone demo only. Render Free web services sleep after 15 minutes of inactivity and can take about a minute to resume; Neon Free compute scales to zero after inactivity and has usage limits. Render Free PostgreSQL is not used because those databases expire after 30 days. Do not store real user or sensitive data on this prototype.
 
