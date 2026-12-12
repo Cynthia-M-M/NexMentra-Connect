@@ -153,7 +153,7 @@ npm run build
 
 The current local checks passed: 15 API service/controller tests, 3 HTTP-level tests, API lint/build, and web lint/build. Service tests cover request ownership, goal ownership, future session scheduling, session notes, completion, participant access, admin account safeguards, and profile skill persistence. HTTP-level tests use mocked Prisma/JWT dependencies; they are not database-backed end-to-end tests. Manual local browser testing verified learner/mentor workflows and admin account suspension/reactivation; mentor filters, catalogue filters, goal-linked sessions, notes/completion, and mentor visibility of linked progress were also checked. Automated browser tests and a full accessibility review remain outstanding.
 
-The mentorship and admin workflows were deployed to Render from commit `1b61e17` and production health/API routes were verified. The profile editor in the current source has not yet been pushed or deployed. After publishing it, deploy the API and frontend from the same commit, then verify the live profile save and mentor discovery workflow. The hosted database is not seeded; create demo accounts through registration and update a mentor profile before demonstrating discovery.
+The API and frontend were manually deployed to Render from commit `4784954`. API health returned HTTP 200, Swagger includes the profile update route, and the deployed frontend bundle includes the profile editor. The hosted database is not seeded; create demo accounts through registration and update a mentor profile before demonstrating discovery. Production profile saving with a newly registered account has not been separately exercised.
 
 ## Deployment
 

@@ -29,16 +29,16 @@ Full multi-page browser acceptance and accessibility testing remain to be comple
 
 ## Latest confirmed production release
 
-The Render API and frontend were manually deployed from commit `1b61e17` (`docs: record pending Render rollout`) after commit `22eedab` added the mentorship and admin workflows. The production migration `202612120001_link_sessions_to_goals` applied successfully; API health returned HTTP 200; Swagger exposed the admin account and session update routes; and the deployed frontend served the updated workflow bundle. The hosted database remains unseeded, so no production mentor, learner, or administrator workflow was claimed as personally verified with seeded accounts.
+The Render API and frontend were manually deployed from commit `4784954` (`feat: add self-service mentor profiles`).
 
-The self-service profile editor and mentor skill persistence are newer source changes and are **not included in that confirmed production deployment**. After pushing those changes, deploy the API and frontend from the same commit:
+- API `GET /health` returned HTTP 200 after deployment.
+- The live Swagger document includes `PATCH /profiles/me`, `GET /admin/users`, and `PATCH /sessions/{id}`.
+- The production frontend returned HTTP 200 and its current entry bundle references the profile editor chunk.
+- The API deployment reported no pending database migrations; the earlier session-to-goal migration remains applied.
 
-1. Deploy the API service from `main` and confirm its health check passes and startup/migration logs contain no errors.
-2. Deploy the frontend from the same commit.
-3. Verify the live frontend includes `/profile`, that an authenticated mentor can save skills and location, and that those skills appear in mentor discovery.
-4. Verify learner registration/login, request review, session scheduling/notes, and administrator controls with intentionally created test accounts only if available. Do not run the seed script against production.
+These checks verify deployment and route availability, not authenticated production workflows. The hosted database is unseeded; a live profile save and mentor discovery using an authenticated account have not been independently tested. Create demo accounts through registration before demonstrating those workflows. Do not run the seed script against production.
 
-Do not claim the profile editor is live until its frontend/API release and end-to-end profile-to-discovery workflow are verified. No new database migration is required for the profile change; the session-to-goal migration was applied during the previously confirmed release.
+No schema migration is required for the profile change.
 
 ## Issues resolved
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Presenter / project author | Cynthia M. M. |
-| Project status | The mentorship/admin workflow release is live on Render from `1b61e17`; the current source also adds profile/skill editing and needs a new deployment before that feature is shown live. Automated browser and accessibility testing remain pending. |
+| Project status | The API and frontend are live on Render from `4784954`, including profile/skill editing. Authenticated production workflow testing and automated browser/accessibility testing remain pending. |
 | Name status | NexMentra Connect is a proposed name pending official clearance. |
 
 ## 1. The story
@@ -16,7 +16,7 @@ Personalize the opening only with details that are true for you. The technical s
 
 ## 2. Short pitch
 
-> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentor-reviewed requests, goal-linked sessions, and learner progress into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The mentorship/admin workflows are deployed on Render; the latest profile editor is locally verified but awaits deployment. Automated browser and accessibility testing remain.**
+> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentor-reviewed requests, goal-linked sessions, and learner progress into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The current API and frontend, including mentor profile/skill editing, are deployed on Render. The hosted database is unseeded, and authenticated production acceptance and accessibility testing remain.**
 
 ## 3. Suggested presentation
 
@@ -58,7 +58,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 2. Open mentor discovery and show the catalogue/search interface.
 3. Sign in as a learner and show the dashboard's requests, sessions, and goals.
 4. Demonstrate goal creation and a progress update; explain that the API updates the goal state with the recorded progress.
-5. Do not imply that the live site contains the profile editor until its deployment is verified. For mentor discovery, register a mentor and add skills through the profile page once the profile-editor release is live.
+5. To test profile-based mentor discovery, register a mentor, add skills through the live profile page, then confirm the account appears in discovery. This authenticated production flow has not yet been verified.
 6. Show the live API health endpoint. Use Swagger only in a local environment if it is available.
 7. Close with one honest limitation and the next validation step.
 
@@ -69,7 +69,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 - “The UI is a client of the API; route hiding is not my security boundary.”
 - “The API verifies the token and re-reads the account role/status before protected work.”
 - “Requests and sessions are relational records, so participant relationships and status transitions matter.”
-- “The deployed release includes mentor request decisions, admin account controls, goal-linked sessions, notes, and completion. The profile editor is a newer source change and will be demonstrated live only after deployment verification.”
+- “The deployed release includes mentor request decisions, admin account controls, goal-linked sessions, notes, completion, and profile skill editing. I verified the deployed routes and bundle; authenticated production acceptance remains a next check.”
 - “Password recovery email is not configured, some resource links are examples, and the free-tier service may cold-start.”
 
 ## 6. Evidence to show or link

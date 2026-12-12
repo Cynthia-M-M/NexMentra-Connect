@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document status | Prototype design, aligned to the current source tree |
-| Product status | Mentorship/admin workflow release deployed on Render from `1b61e17`; current source adds self-service profile/skill editing, pending a new deployment; automated browser and accessibility testing remain pending |
+| Product status | Current API/frontend deployed on Render from `4784954`, including mentor profile/skill editing; authenticated production workflow, automated browser, and accessibility testing remain pending |
 | Author, product owner, and engineer | Cynthia M. M. |
 | Name status | “NexMentra Technologies” and “NexMentra Connect” are proposed names pending official clearance. No registration or trademark is claimed. |
 
