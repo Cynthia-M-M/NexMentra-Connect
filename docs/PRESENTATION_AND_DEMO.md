@@ -27,7 +27,7 @@ Confirm the presentation duration and format with the facilitator. Keep the walk
 3. Show the learner journey, mentor request/session workspace, and admin account/request overview.
 4. Explain the browser → NestJS API → Prisma → PostgreSQL architecture and key data relationships.
 5. Highlight DTO validation, hashed passwords, role/status checks, ownership rules, and test/build gates. Be candid about localStorage token storage as a prototype trade-off.
-6. Demonstrate the local workflow only after verifying it against the current build; distinguish mocked HTTP tests from database-backed checks. Do not present the old live deployment as containing changes that have not been deployed.
+6. Demonstrate the workflow only after verifying it against the current build. Distinguish mocked HTTP tests from database-backed checks and distinguish route availability from authenticated production acceptance.
 7. Close with one limitation, the next validation milestone, and time for questions.
 
 ### Technical visual
@@ -46,9 +46,8 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 
 ### Before presenting
 
-- For the local walkthrough, start PostgreSQL, apply migrations, and seed only local demo data.
-- For the live walkthrough, follow [the deployment record](../DEPLOYMENT.md) and verify the API and frontend include the latest intended release; the hosted database is not seeded.
-- Register a new demo account; the hosted database is not seeded. Never show credentials, secrets, or personal data on screen.
+- For the local walkthrough, start PostgreSQL, apply migrations, and use local demo data.
+- For the live walkthrough, follow [the deployment record](../DEPLOYMENT.md). The hosted database is not seeded; register demo accounts as needed. Never show credentials, secrets, or personal data on screen.
 - Confirm each step below against the actual running build. Keep a second browser tab on the API health response.
 - Prepare screenshots or a short recording as backup; do not imply a recording is a live deployment.
 
@@ -82,7 +81,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 - [Live API health](https://nexmentra-connect-api.onrender.com/health)
 - Optional short demo recording captured with Tella or Loom; review it for secrets, private data, and unsupported claims before sharing.
 
-- **GitHub:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect) (public; `main` branch pushed).
-- **Pitch deck:** Add a Google Slides/Canva link before submission.
-- **Video demo:** Add a Tella/Loom link before submission.
+- **GitHub:** [NexMentra Connect](https://github.com/Cynthia-M-M/NexMentra-Connect).
+- **Pitch deck:** [Open the Canva presentation](https://canva.link/6wuk5a3wbknbts4).
+- **Video demo:** [Watch the NexMentra Connect walkthrough](https://app.heygen.com/videos/nexmentra-connect-founder-product-walkthrough-066736fba1ac0a63c3fd094d120db6e4).
 - **Live demo:** [Frontend](https://nexmentra-connect-web.onrender.com) · [API health](https://nexmentra-connect-api.onrender.com/health).

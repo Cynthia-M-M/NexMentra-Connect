@@ -165,6 +165,7 @@ Render's free web service can sleep after inactivity and take about a minute to 
 
 - [System design](./docs/SYSTEM_DESIGN.md)
 - [Presentation and demo guide](./docs/PRESENTATION_AND_DEMO.md)
+- [Capstone submission](./docs/CAPSTONE_SUBMISSION.md)
 - [Deployment record](./DEPLOYMENT.md)
 - [Individual contribution log](./CONTRIBUTIONS.md)
 - [Engineering playbook](./docs/ENGINEERING_PLAYBOOK.md)
