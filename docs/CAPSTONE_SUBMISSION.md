@@ -92,10 +92,13 @@ The HTTP-level tests use mocked Prisma and JWT dependencies; they are not databa
 
 ## 8. Application Screenshots
 
-Registration and sign-in screenshots are included in the repository:
+### Registration
 
-- Registration: `docs/screenshots/registration.png`
-- Sign-in: `docs/screenshots/sign-in.png`
+![NexMentra Connect registration page](https://raw.githubusercontent.com/Cynthia-M-M/NexMentra-Connect/main/docs/screenshots/registration.png)
+
+### Sign in
+
+![NexMentra Connect sign-in page](https://raw.githubusercontent.com/Cynthia-M-M/NexMentra-Connect/main/docs/screenshots/sign-in.png)
 
 ## 9. Individual Contribution and Reflection
 
