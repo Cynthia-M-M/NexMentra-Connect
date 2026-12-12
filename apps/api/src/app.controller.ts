@@ -21,9 +21,11 @@ import {
   CreateSessionDto,
   LoginDto,
   RegisterDto,
+  UpdateAccountStatusDto,
   UpdateGoalDto,
   UpdateProfileDto,
   UpdateRequestStatusDto,
+  UpdateSessionDto,
   UpdateSessionStatusDto,
 } from './app.types.js';
 import { AppService } from './app.service.js';
@@ -108,6 +110,16 @@ export class AppController {
     return this.service.createSession(request.user, body);
   }
 
+  @Patch('sessions/:id')
+  @UseGuards(JwtAuthGuard)
+  updateSession(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Body() body: UpdateSessionDto,
+  ) {
+    return this.service.updateSession(request.user, id, body);
+  }
+
   @Patch('sessions/:id/status')
   @UseGuards(JwtAuthGuard)
   updateSessionStatus(
@@ -165,5 +177,23 @@ export class AppController {
   @Roles(Role.ADMIN)
   adminSummary(@Req() request: AuthenticatedRequest) {
     return this.service.adminSummary(request.user);
+  }
+
+  @Get('admin/users')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN)
+  adminUsers(@Req() request: AuthenticatedRequest) {
+    return this.service.adminUsers(request.user);
+  }
+
+  @Patch('admin/users/:id/status')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN)
+  updateAccountStatus(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Body() body: UpdateAccountStatusDto,
+  ) {
+    return this.service.updateAccountStatus(request.user, id, body);
   }
 }

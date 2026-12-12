@@ -24,9 +24,11 @@ import type {
   CreateSessionDto,
   LoginDto,
   RegisterDto,
+  UpdateAccountStatusDto,
   UpdateGoalDto,
   UpdateProfileDto,
   UpdateRequestStatusDto,
+  UpdateSessionDto,
   UpdateSessionStatusDto,
 } from './app.types.js';
 import type { JwtPayload } from './auth/jwt-auth.guard.js';
@@ -237,6 +239,9 @@ export class AppService {
       include: {
         learner: { select: { id: true, profile: { select: { displayName: true } } } },
         mentor: { select: { id: true, profile: { select: { displayName: true } } } },
+        goal: {
+          include: { progress: { orderBy: { recordedAt: 'desc' }, take: 1 } },
+        },
       },
       orderBy: { scheduledAt: 'asc' },
       take: 100,
@@ -251,12 +256,23 @@ export class AppService {
     if (actor.sub !== request.learnerId && actor.sub !== request.mentorId && actor.role !== Role.ADMIN) {
       throw new ForbiddenException('You are not part of this mentorship request');
     }
+    const scheduledAt = new Date(input.scheduledAt);
+    if (scheduledAt.getTime() <= Date.now()) {
+      throw new BadRequestException('Sessions must be scheduled for a future date and time');
+    }
+    if (input.goalId) {
+      const goal = await this.prisma.goal.findUnique({ where: { id: input.goalId } });
+      if (!goal || goal.learnerId !== request.learnerId) {
+        throw new BadRequestException('The selected goal does not belong to the learner');
+      }
+    }
     return this.prisma.session.create({
       data: {
         requestId: request.id,
+        goalId: input.goalId,
         learnerId: request.learnerId,
         mentorId: request.mentorId,
-        scheduledAt: new Date(input.scheduledAt),
+        scheduledAt,
         durationMinutes: input.durationMinutes,
         notes: input.notes,
       },
@@ -264,12 +280,19 @@ export class AppService {
   }
 
   async updateSessionStatus(actor: Actor, id: string, input: UpdateSessionStatusDto) {
+    return this.updateSession(actor, id, input);
+  }
+
+  async updateSession(actor: Actor, id: string, input: UpdateSessionDto) {
     const session = await this.prisma.session.findUnique({ where: { id } });
     if (!session) throw new NotFoundException('Session not found');
     if (actor.role !== Role.ADMIN && actor.sub !== session.learnerId && actor.sub !== session.mentorId) {
       throw new ForbiddenException('You are not part of this session');
     }
-    if (session.status !== SessionStatus.SCHEDULED) {
+    if (input.status === undefined && input.notes === undefined) {
+      throw new BadRequestException('Provide session notes or a status update');
+    }
+    if (input.status !== undefined && session.status !== SessionStatus.SCHEDULED) {
       throw new ConflictException('Only scheduled sessions can be updated');
     }
     if (input.status === SessionStatus.SCHEDULED) {
@@ -278,7 +301,13 @@ export class AppService {
     if (input.status === SessionStatus.NO_SHOW && actor.role === Role.LEARNER) {
       throw new ForbiddenException('Only mentors or administrators can mark a no-show');
     }
-    return this.prisma.session.update({ where: { id }, data: { status: input.status } });
+    return this.prisma.session.update({
+      where: { id },
+      data: {
+        ...(input.status ? { status: input.status } : {}),
+        ...(input.notes !== undefined ? { notes: input.notes.trim() || null } : {}),
+      },
+    });
   }
 
   async goals(actor: Actor) {
@@ -371,6 +400,42 @@ export class AppService {
       this.prisma.mentorshipRequest.count({ where: { status: RequestStatus.PENDING } }),
     ]);
     return { users, mentors, pendingRequests };
+  }
+
+  async adminUsers(actor: Actor) {
+    if (actor.role !== Role.ADMIN) throw new ForbiddenException('Administrator access required');
+    return this.prisma.user.findMany({
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        status: true,
+        createdAt: true,
+        profile: { select: { displayName: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 100,
+    });
+  }
+
+  async updateAccountStatus(actor: Actor, id: string, input: UpdateAccountStatusDto) {
+    if (actor.role !== Role.ADMIN) throw new ForbiddenException('Administrator access required');
+    if (input.status === AccountStatus.PENDING) {
+      throw new BadRequestException('Accounts can only be activated or suspended');
+    }
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+      select: { id: true, role: true },
+    });
+    if (!user) throw new NotFoundException('User not found');
+    if (user.role === Role.ADMIN) {
+      throw new ForbiddenException('Administrator accounts cannot be changed here');
+    }
+    return this.prisma.user.update({
+      where: { id },
+      data: { status: input.status },
+      select: { id: true, email: true, role: true, status: true },
+    });
   }
 
   private async issueToken(user: {

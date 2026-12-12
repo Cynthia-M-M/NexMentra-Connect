@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document status | Prototype design, aligned to the current source tree |
-| Product status | MVP deployed on Render; core API workflow verified locally; live HTTP health, frontend routing, CORS, registration, login, and authenticated profile checks passed; full browser workflow and accessibility testing remain pending |
+| Product status | MVP deployed on Render; latest local source adds mentor review, goal-linked sessions, and session notes/completion; a manual local two-role browser workflow passed; the latest source is not yet deployed; automated browser and accessibility testing remain pending |
 | Author, product owner, and engineer | Cynthia M. M. |
 | Name status | “NexMentra Technologies” and “NexMentra Connect” are proposed names pending official clearance. No registration or trademark is claimed. |
 
@@ -16,16 +16,17 @@ The MVP is intentionally narrow. It connects a learner to a mentor, records ment
 ### Users
 
 - **Learner:** discovers mentors, sends a request, tracks sessions, and records goals and progress.
-- **Mentor:** has a mentor profile and can respond to mentorship requests or participate in sessions through the API.
-- **Administrator:** has a protected summary endpoint; this is not a full administration console.
+- **Mentor:** reviews and accepts or declines requests in a role-specific dashboard, and views sessions, notes, and progress for goals linked to those sessions.
+- **Administrator:** reviews account and mentorship-request summaries, lists accounts, and activates or suspends non-administrator accounts.
 
 ### Core success path
 
 1. A learner registers or signs in.
 2. They discover active mentors and send a request.
 3. The mentor accepts or declines it.
-4. The learner or mentor schedules a session against an accepted request.
-5. The learner records a goal and progress updates.
+4. The learner schedules a session against an accepted request and may link one of their goals.
+5. Learner and mentor view session details, record notes/takeaways, and mark the session complete.
+6. The learner records goal progress; the latest progress is visible to both participants on its linked session.
 
 The resources and opportunities catalogues are supporting discovery experiences; their seeded links are examples and must be verified before use.
 
@@ -34,6 +35,8 @@ The resources and opportunities catalogues are supporting discovery experiences;
 ### In scope
 
 - Responsive browser UI for landing, authentication, mentor discovery, learner dashboard, goals, sessions, resources, and opportunities.
+- Role-specific mentor request review and session views; learner session scheduling and goal tracking.
+- Search and category filters for catalogue entries, plus expertise and location filters for mentor discovery.
 - REST API with validation, JSON responses, and Swagger documentation.
 - PostgreSQL persistence through Prisma for users, profiles, skills, requests, sessions, goals, progress, resources, and opportunities.
 - Password hashing and bearer-token authentication for protected API routes.
@@ -42,11 +45,11 @@ The resources and opportunities catalogues are supporting discovery experiences;
 
 ### Not implemented or not production-ready
 
-- Password-recovery email, email verification, MFA, and account lifecycle workflows.
+- Password-recovery email, email verification, MFA, and self-service account lifecycle workflows.
 - Token revocation/refresh, server-side logout, and secure cookie/BFF authentication.
-- A complete mentor/admin dashboard or administrative CRUD interface.
+- Administrative CRUD for resource/opportunity catalogue entries or changes to administrator accounts.
 - Resource/opportunity management endpoints; the current API exposes read-only catalogue routes.
-- Video calls, notifications, payments, file storage, or a deployed service.
+- Video calls, notifications, payments, or file storage.
 - Verified third-party catalogue content, production operational monitoring, or a privacy/retention policy.
 
 ## 3. Architecture
@@ -67,9 +70,8 @@ The resources and opportunities catalogues are supporting discovery experiences;
                    │ Prisma 6
                    ▼
 ┌─────────────────────────────────────┐
-│ PostgreSQL 16                       │
-│ Local Docker Compose; managed DB    │
-│ is a future deployment decision     │
+│ PostgreSQL                          │
+│ Local Docker Compose; Neon for demo │
 └─────────────────────────────────────┘
 ```
 
@@ -84,7 +86,7 @@ The web client and API are separate applications in one project. The browser cal
 | Fluent UI v9 | Consistent accessible UI primitives and styling for a product-oriented interface. | Validate keyboard, contrast, and responsive behavior in real browser tests. |
 | React Router 7 | Client-side navigation between product flows. | Route gating is convenience only; API authorization remains authoritative. |
 | NestJS 11 | Modular, typed REST API with guards, DTO validation, and Swagger integration. | A structured framework adds setup overhead relative to a tiny single-purpose API. |
-| Prisma 6 + PostgreSQL 16 | Relational entities and constraints suit user-owned requests, sessions, and goals; Prisma makes persistence explicit. | Requires migrations and a running database; production backup and migration policy are not yet established. |
+| Prisma 6 + PostgreSQL | Relational entities and constraints suit user-owned requests, sessions, and goals; Prisma makes persistence explicit. | Requires migrations and a running database; production backup and migration policy are not yet established. |
 | JWT + bcryptjs | Simple stateless bearer authentication for a local MVP; passwords are hashed rather than stored directly. | `localStorage` access-token storage and lack of revocation are demo-level choices, not a production security design. |
 | Vitest + Supertest | Fast API unit and HTTP-level tests using the project's existing TypeScript setup. | Current test setup uses mocked dependencies; it does not prove a live PostgreSQL integration. |
 
@@ -95,7 +97,7 @@ This stack favors a clear end-to-end learning path—from typed UI to validated 
 - **User** has a unique email, password hash, role, account status, and optional profile.
 - **Profile** belongs one-to-one to a user and contains display name, biography, location, interests, and availability. **Skill** records are related to a profile.
 - **MentorshipRequest** joins a learner and mentor with a request message, response message, status, timestamps, and indexes for each participant/status.
-- **Session** joins a learner and mentor, optionally references a request, and records schedule, duration, status, and notes.
+- **Session** joins a learner and mentor, optionally references an accepted request and a learner-owned goal, and records schedule, duration, status, and notes/takeaways.
 - **Goal** belongs to a learner and can contain multiple **ProgressUpdate** records.
 - **Resource** and **Opportunity** hold catalogue entries and may reference their creator.
 
@@ -112,13 +114,13 @@ The current controller exposes:
 | Profiles | `GET /users/me`, `PATCH /profiles/me` |
 | Mentors | `GET /mentors`, `GET /mentors/:id` |
 | Requests | `GET /mentorship-requests`, `POST /mentorship-requests`, `PATCH /mentorship-requests/:id/status` |
-| Sessions | `GET /sessions`, `POST /sessions`, `PATCH /sessions/:id/status` |
+| Sessions | `GET /sessions`, `POST /sessions`, `PATCH /sessions/:id` (notes), `PATCH /sessions/:id/status` |
 | Goals | `GET /goals`, `POST /goals`, `PATCH /goals/:id`, `POST /goals/:id/progress` |
 | Catalogues | `GET /resources`, `GET /opportunities` |
-| Administration | `GET /admin/summary` (administrator role required) |
+| Administration | `GET /admin/summary`, `GET /admin/users`, `PATCH /admin/users/:id/status` (administrator role required); lists mentorship requests through `GET /mentorship-requests` |
 | API reference | Swagger UI at `/docs` |
 
-Registration disallows self-registering as an administrator. Login checks account status and compares a bcryptjs password hash. Protected routes verify the bearer JWT, then reload the account's role and status from PostgreSQL. Role guards and service-level participant/ownership checks restrict selected operations. Global DTO validation rejects unknown fields.
+Registration disallows self-registering as an administrator. Login checks account status and compares a bcryptjs password hash. Protected routes verify the bearer JWT, then reload the account's role and status from PostgreSQL. Role guards and service-level participant/ownership checks restrict selected operations. Administrative account controls can activate or suspend learner/mentor accounts, but cannot modify administrator accounts or assign new administrator roles. Global DTO validation rejects unknown fields.
 
 ### Typical request flow
 
@@ -152,19 +154,19 @@ The repository includes API unit and HTTP-level test commands and a combined pro
 
 | Check | Current evidence |
 |---|---|
-| Web production build and lint | Passed locally. Route-level lazy loading reduced the largest emitted JavaScript chunk from 527.71 kB to 302.90 kB; the build no longer reports a chunk-size warning. Browser smoke checks passed for landing, mentor discovery, login/dashboard, resources, and opportunities. Full acceptance and accessibility testing remain pending. |
+| Web production build and lint | Passed locally for the current source. Manual two-role browser walkthrough passed locally; automated browser acceptance and accessibility testing remain pending. |
 | API dependency install/build | Dependencies installed; Prisma Client generated; NestJS production build passed. |
-| API unit/e2e tests | Passed: 2 unit tests and 3 HTTP-level tests. The HTTP tests use mocked Prisma/JWT dependencies. |
-| Prisma generation/schema/migrations | Client generation and schema validation passed; the initial migration was applied to local PostgreSQL. |
-| Live database smoke test | Passed one local workflow: learner and mentor sign-in, mentor search, request acceptance, session creation, goal progress persistence, and administrator summary. Local demo data was used. |
-| Browser end-to-end and accessibility | Not yet verified. API smoke testing does not validate the rendered UI or accessibility. |
-| Public deployment / live demo | Live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). Health returned HTTP 200, frontend `/` and `/login` returned HTTP 200, frontend-origin CORS preflight returned HTTP 204, and live API registration, login, and authenticated profile lookup passed. Full browser workflow and accessibility remain unverified. |
+| API unit/e2e tests | Passed: 14 service/unit tests and 3 HTTP-level tests. Service tests cover mentor request ownership, learner goal ownership, future session scheduling, session access, notes, completion, and administrator account safeguards; HTTP tests use mocked Prisma/JWT dependencies. |
+| Prisma generation/schema/migrations | Client generation and schema validation passed; the session-goal migration was applied to local PostgreSQL. |
+| Database-backed feature workflow | Passed locally: registration, mentor acceptance, learner goal/progress, goal-linked session, mentor-visible progress, notes, and completion. |
+| Browser end-to-end and accessibility | Manual local browser workflow passed for learner/mentor features, admin account suspension/reactivation, mentor/catalogue filters, goals, sessions, notes, and completion. No automated browser suite or full accessibility audit exists yet. |
+| Public deployment / live demo | The existing deployment is live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). Earlier health, routing, CORS, registration, login, and profile checks passed. The current local workflow changes have not been deployed; hosted browser behavior for these new features is therefore unverified. |
 
 Suggested release gate: clean dependency install → Prisma generation and schema validation → API unit/e2e tests → web lint/build → database-backed smoke test → browser workflow test → secrets/deployment review. Record command output and environment in the final submission rather than claiming checks that have not run.
 
 ## 8. Deployment and growth path
 
-The demo is live on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. Live API registration, login, and authenticated profile lookup passed with a learner smoke-test account. The hosted database was not seeded; a complete browser learner workflow and accessibility testing remain outstanding.
+The existing demo runs on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. Live API registration, login, and authenticated profile lookup passed with a learner smoke-test account. The hosted database was not seeded. The current local code and migration have not been deployed; local manual browser checks passed, but hosted behavior for the new features is unverified.
 
 This hosting shape is for a capstone demo only. Render Free web services sleep after 15 minutes of inactivity and can take about a minute to resume; Neon Free compute scales to zero after inactivity and has usage limits. Render Free PostgreSQL is not used because those databases expire after 30 days. Do not store real user or sensitive data on this prototype.
 

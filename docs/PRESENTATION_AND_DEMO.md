@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Presenter / project author | Cynthia M. M. |
-| Project status | Live Render demo; API health, CORS, registration, login, and authenticated profile lookup are verified. Full browser workflow and accessibility testing remain pending. |
+| Project status | Render demo is live; a manual two-role browser walkthrough passed against the local source, which adds mentor review, goal-linked sessions, and session notes/completion. Those latest changes are not yet deployed; automated browser and accessibility testing remain pending. |
 | Name status | NexMentra Connect is a proposed name pending official clearance. |
 
 ## 1. The story
@@ -16,7 +16,7 @@ Personalize the opening only with details that are true for you. The technical s
 
 ## 2. Short pitch
 
-> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentorship requests, sessions, and learner goals into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The engineering emphasis is on explicit data relationships, validated API boundaries, authentication, and participant-aware workflows. The live API registration/login path and authenticated profile lookup are verified; the next milestone is browser acceptance, accessibility, and broader authorization coverage.**
+> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentor-reviewed requests, goal-linked sessions, and learner progress into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The current local source has passed its service/HTTP tests, builds, and a manual two-role browser walkthrough; automated browser and accessibility testing remain, and the latest changes are not yet deployed.**
 
 ## 3. Suggested presentation
 
@@ -24,10 +24,10 @@ Confirm the presentation duration and format with the facilitator. Keep the walk
 
 1. State the problem and target user; avoid promising outcomes.
 2. Explain why connecting mentor discovery to follow-through is the product idea.
-3. Show the learner journey and clarify mentor participation and the limited admin surface.
+3. Show the learner journey, mentor request/session workspace, and admin account/request overview.
 4. Explain the browser → NestJS API → Prisma → PostgreSQL architecture and key data relationships.
 5. Highlight DTO validation, hashed passwords, role/status checks, ownership rules, and test/build gates. Be candid about localStorage token storage as a prototype trade-off.
-6. Demonstrate the live workflow; show actual passing checks only and distinguish mocked tests from live database testing.
+6. Demonstrate the local workflow only after verifying it against the current build; distinguish mocked HTTP tests from database-backed checks. Do not present the old live deployment as containing changes that have not been deployed.
 7. Close with one limitation, the next validation milestone, and time for questions.
 
 ### Technical visual
@@ -47,7 +47,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 ### Before presenting
 
 - For the local walkthrough, start PostgreSQL, apply migrations, and seed only local demo data.
-- For the live walkthrough, open the deployed frontend and verify `GET /health`; the hosted database is not seeded.
+- For the live walkthrough, open the deployed frontend and verify `GET /health`; the hosted database is not seeded, and the deployed app does not yet include the latest local workflow changes.
 - Use the private learner demo credentials or register a new account. Never show credentials, secrets, or personal data on screen.
 - Confirm each step below against the actual running build. Keep a second browser tab on the API health response.
 - Prepare screenshots or a short recording as backup; do not imply a recording is a live deployment.
@@ -58,7 +58,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 2. Open mentor discovery and show the catalogue/search interface.
 3. Sign in as a learner and show the dashboard's requests, sessions, and goals.
 4. Demonstrate goal creation and a progress update; explain that the API updates the goal state with the recorded progress.
-5. On the live site, explain that the hosted database is not seeded; only demonstrate a request/session flow if you have created its records during the demo. The mentor-acceptance path has been smoke-tested through the API; do not imply that a full two-role browser interaction has been tested.
+5. On the live site, explain that the hosted database is not seeded and the latest mentor/session UI changes are not deployed. For an updated workflow walkthrough, use the locally verified build; distinguish the manual walkthrough from automated browser acceptance.
 6. Show the live API health endpoint. Use Swagger only in a local environment if it is available.
 7. Close with one honest limitation and the next validation step.
 
@@ -69,8 +69,8 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 - “The UI is a client of the API; route hiding is not my security boundary.”
 - “The API verifies the token and re-reads the account role/status before protected work.”
 - “Requests and sessions are relational records, so participant relationships and status transitions matter.”
-- “The live API registration, login, and profile lookup work; the HTTP-level tests also use mocks, and full browser-level acceptance testing is still pending.”
-- “Password recovery is not configured, some resource links are examples, and the free-tier service may cold-start.”
+- “The live API registration, login, and profile lookup work. The updated local build adds mentor request decisions, goal-linked sessions, notes, and completion; a manual two-role browser walkthrough passed, while automated browser and accessibility testing remain.”
+- “Password recovery email is not configured, some resource links are examples, and the free-tier service may cold-start.”
 
 ## 6. Evidence to show or link
 

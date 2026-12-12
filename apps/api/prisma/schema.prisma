@@ -105,6 +105,7 @@ model MentorshipRequest {
 model Session {
   id                  String           @id @default(cuid())
   requestId           String?
+  goalId              String?
   learnerId           String
   mentorId            String
   scheduledAt         DateTime
@@ -115,8 +116,11 @@ model Session {
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
   request             MentorshipRequest? @relation(fields: [requestId], references: [id])
+  goal                Goal?            @relation(fields: [goalId], references: [id], onDelete: SetNull)
   learner             User               @relation("LearnerSessions", fields: [learnerId], references: [id])
   mentor              User               @relation("MentorSessions", fields: [mentorId], references: [id])
+
+  @@index([goalId])
 }
 
 model Goal {
@@ -130,6 +134,7 @@ model Goal {
   updatedAt   DateTime   @updatedAt
   learner     User       @relation(fields: [learnerId], references: [id], onDelete: Cascade)
   progress    ProgressUpdate[]
+  sessions    Session[]
 }
 
 model ProgressUpdate {

@@ -29,13 +29,15 @@ Finding career advice, arranging mentorship, and following through on goals are 
 ## Core functionality
 
 - Learner and mentor account registration and sign-in
-- Mentor discovery and search
-- Mentorship request lifecycle and session records
-- Learner goals and progress updates
-- Resource and opportunity catalogues
-- Role-aware API access, with a limited administrator summary
+- Mentor search with name/skill text matching and expertise/location filters
+- Learner mentorship requests with a mentor dashboard for accepting or declining
+- Session scheduling for accepted requests, shared notes/takeaways, and completion tracking
+- Learner goals and progress updates, with optional goal links and latest progress shown on sessions
+- Searchable, category-filtered resource and opportunity catalogues with external detail links
+- Administrator dashboard for account oversight, safe activation/suspension, and mentorship-request monitoring
+- Role-aware API access and ownership checks
 
-Hosted accounts are created through registration; the hosted database was not seeded. Password recovery is not configured, so use an email address you control for accounts you intend to keep.
+Hosted accounts are created through registration; the hosted database was not seeded. Password recovery email is not configured; the recovery page clearly says no email is sent.
 
 ## Course capstone alignment
 
@@ -43,11 +45,11 @@ NexMentra Connect is a solo, SDG 4-aligned mentorship and career-growth project.
 
 | Rubric area | Project evidence |
 |---|---|
-| Core functionality | Mentor discovery and requests, session records, learner goals and progress, and resource/opportunity catalogues. |
+| Core functionality | Filterable mentor discovery, mentor-reviewed requests, goal-linked sessions, progress tracking, searchable catalogues, and an administrator account/request dashboard. |
 | Code quality & Git | TypeScript codebase and truthful solo contribution log. Do not claim multi-contributor history or peer review. |
 | Testing & deployment | Unit/HTTP-level tests, public frontend and API, and deployment checks documented below and in [DEPLOYMENT.md](./DEPLOYMENT.md). Full browser acceptance and accessibility testing remain outstanding. |
 | UI/UX | Responsive React interface; mobile navigation has been verified at narrow viewport sizes. Full accessibility review remains outstanding. |
-| Advanced feature | Proposed integrated mentorship journey linking requests and mentor response to sessions and learner progress. The API workflow has local smoke-test evidence; full two-role browser acceptance remains outstanding, so describe this limitation accurately. |
+| Advanced feature | Integrated mentorship journey linking requests and mentor responses to goal-linked sessions and learner progress. Manual local two-role browser walkthrough passed; automated browser tests remain outstanding. |
 | Presentation & documentation | README, deployment record, system design, demo guide, and individual contribution log. |
 
 The later Week 6 submission rubric assigns weights of 25%, 5%, 5%, 10%, 5%, and 50% respectively. The LMS-specific catalog/borrowing/space-booking examples in the course materials are not requirements for this SDG-aligned project under that brief.
@@ -56,12 +58,12 @@ The later Week 6 submission rubric assigns weights of 25%, 5%, 5%, 10%, 5%, and 
 
 | Layer | Technology | Why it fits this MVP |
 |---|---|---|
-| Web client | React, TypeScript, Vite, Fluent UI | Typed component UI with fast development builds and reusable accessible controls |
-| API | NestJS, TypeScript, REST | Clear module/controller/service boundaries for validating and evolving workflow endpoints |
-| Data access | Prisma | Typed schema and client for relational application records and migrations |
+| Web client | React 19.3.1, React Router 7.18.7, TypeScript 7.0.2, Vite 8.4.1, Fluent UI 9.75.3 | Typed component UI with fast development builds and reusable accessible controls |
+| API | NestJS 11.2.12, TypeScript 6.0.3, REST | Clear module/controller/service boundaries for validating and evolving workflow endpoints |
+| Data access | Prisma 6.19.3 | Typed schema and client for relational application records and migrations |
 | Database | PostgreSQL | Relational users, profiles, requests, sessions, goals, and progress |
 | Authentication | JWT and bcryptjs | Bearer-token API access with hashed passwords |
-| Tests | Vitest and Supertest | Focused service and HTTP-level tests for risky API behavior |
+| Tests | Vitest 4.1.12 and Supertest 7.3.2 | Focused service and HTTP-level tests for risky API behavior |
 | Hosting | Render and Neon | Free-tier static frontend/API hosting with a separate PostgreSQL provider |
 
 See [System Design](./docs/SYSTEM_DESIGN.md) for the architecture and trade-offs, including prototype limitations.
@@ -148,7 +150,9 @@ npm --prefix apps/web run lint
 npm run build
 ```
 
-The recorded local checks passed: 2 API unit tests, 3 HTTP-level tests, and production builds. HTTP-level tests use mocked Prisma/JWT dependencies; the local database-backed smoke workflow was tested separately. The optimized web build's largest emitted JavaScript chunk is 302.90 kB, down from 527.71 kB.
+The current local checks passed: 14 API service/unit tests, 3 HTTP-level tests, API lint/build, and web lint/build. Service tests cover request ownership, goal ownership, future session scheduling, session notes, completion, participant access, and admin account safeguards. HTTP-level tests use mocked Prisma/JWT dependencies; they are not database-backed end-to-end tests. Manual local browser testing verified learner/mentor workflows and admin account suspension/reactivation; mentor filters, catalogue filters, goal-linked sessions, notes/completion, and mentor visibility of linked progress were also checked. Automated browser tests and a full accessibility review remain outstanding.
+
+The current source changes are local and are not yet reflected in the deployed Render application. Re-deploy only after reviewing and merging the updated code and applying the new migration.
 
 ## Deployment
 

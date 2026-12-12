@@ -1,4 +1,4 @@
-import { GoalStatus, RequestStatus, Role, SessionStatus } from '@prisma/client';
+import { AccountStatus, GoalStatus, RequestStatus, Role, SessionStatus } from '@prisma/client';
 import {
   IsArray,
   IsDateString,
@@ -8,6 +8,7 @@ import {
   IsOptional,
   IsString,
   Max,
+  MaxLength,
   Min,
   MinLength,
 } from 'class-validator';
@@ -73,12 +74,28 @@ export class CreateSessionDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   notes?: string;
+
+  @IsOptional()
+  @IsString()
+  goalId?: string;
 }
 
 export class UpdateSessionStatusDto {
   @IsEnum(SessionStatus)
   status!: SessionStatus;
+}
+
+export class UpdateSessionDto {
+  @IsOptional()
+  @IsEnum(SessionStatus)
+  status?: SessionStatus;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  notes?: string;
 }
 
 export class CreateGoalDto {
@@ -155,4 +172,9 @@ export class UpdateProfileDto {
   @IsArray()
   @IsString({ each: true })
   availability?: string[];
+}
+
+export class UpdateAccountStatusDto {
+  @IsEnum(AccountStatus)
+  status!: AccountStatus;
 }
