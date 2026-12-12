@@ -37,6 +37,21 @@ Finding career advice, arranging mentorship, and following through on goals are 
 
 Hosted accounts are created through registration; the hosted database was not seeded. Password recovery is not configured, so use an email address you control for accounts you intend to keep.
 
+## Course capstone alignment
+
+NexMentra Connect is a solo, SDG 4-aligned mentorship and career-growth project. The later Week 6 capstone brief allows individual projects and assesses each application's own core workflows; it is not limited to an LMS. This project demonstrates React/TypeScript, a NestJS REST API, authentication and authorization, Prisma/PostgreSQL, tests, and deployment.
+
+| Rubric area | Project evidence |
+|---|---|
+| Core functionality | Mentor discovery and requests, session records, learner goals and progress, and resource/opportunity catalogues. |
+| Code quality & Git | TypeScript codebase and truthful solo contribution log. Do not claim multi-contributor history or peer review. |
+| Testing & deployment | Unit/HTTP-level tests, public frontend and API, and deployment checks documented below and in [DEPLOYMENT.md](./DEPLOYMENT.md). Full browser acceptance and accessibility testing remain outstanding. |
+| UI/UX | Responsive React interface; mobile navigation has been verified at narrow viewport sizes. Full accessibility review remains outstanding. |
+| Advanced feature | Proposed integrated mentorship journey linking requests and mentor response to sessions and learner progress. The API workflow has local smoke-test evidence; full two-role browser acceptance remains outstanding, so describe this limitation accurately. |
+| Presentation & documentation | README, deployment record, system design, demo guide, and individual contribution log. |
+
+The later Week 6 submission rubric assigns weights of 25%, 5%, 5%, 10%, 5%, and 50% respectively. The LMS-specific catalog/borrowing/space-booking examples in the course materials are not requirements for this SDG-aligned project under that brief.
+
 ## Technology choices
 
 | Layer | Technology | Why it fits this MVP |

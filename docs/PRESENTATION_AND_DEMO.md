@@ -18,17 +18,17 @@ Personalize the opening only with details that are true for you. The technical s
 
 > **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentorship requests, sessions, and learner goals into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The engineering emphasis is on explicit data relationships, validated API boundaries, authentication, and participant-aware workflows. The live API registration/login path and authenticated profile lookup are verified; the next milestone is browser acceptance, accessibility, and broader authorization coverage.**
 
-## 3. Suggested 7–9 minute presentation
+## 3. Suggested presentation
 
-1. **Opening — 30 seconds:** State the gap and who experiences it. Keep the claim grounded and avoid promising outcomes.
-2. **The product hypothesis — 45 seconds:** Explain why connecting mentor discovery to follow-through is the core idea.
-3. **Who and what — 45 seconds:** Learners are the primary UI journey; mentors participate through request/session flows; the admin surface is limited.
-4. **System design — 90 seconds:** Show the browser → NestJS API → Prisma → PostgreSQL diagram. Explain why relational persistence suits requests, users, sessions, and goals.
-5. **Engineering decisions — 60 seconds:** Highlight DTO validation, hashed passwords, role/status checks, ownership rules, and test/build gates. Be candid about localStorage token storage as a prototype trade-off.
-6. **Live walkthrough — 2–3 minutes:** Demonstrate the path below.
-7. **Quality and status — 60 seconds:** Show actual passing checks only; distinguish mocked tests from live database testing.
-8. **Next milestone — 30 seconds:** Name the specific next verification or product experiment.
-9. **Close — 15 seconds:** Invite feedback on whether connecting the steps improves clarity and follow-through.
+Confirm the presentation duration and format with the facilitator. Keep the walkthrough focused and leave time for questions.
+
+1. State the problem and target user; avoid promising outcomes.
+2. Explain why connecting mentor discovery to follow-through is the product idea.
+3. Show the learner journey and clarify mentor participation and the limited admin surface.
+4. Explain the browser → NestJS API → Prisma → PostgreSQL architecture and key data relationships.
+5. Highlight DTO validation, hashed passwords, role/status checks, ownership rules, and test/build gates. Be candid about localStorage token storage as a prototype trade-off.
+6. Demonstrate the live workflow; show actual passing checks only and distinguish mocked tests from live database testing.
+7. Close with one limitation, the next validation milestone, and time for questions.
 
 ### Technical visual
 
