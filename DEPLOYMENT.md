@@ -14,29 +14,32 @@ The app is hosted on Render Free; PostgreSQL is hosted separately on Neon Free. 
 2. Provision the API web service and static frontend in the Blueprint. The frontend receives `VITE_API_URL` from the API service's external URL.
 3. Create a Neon PostgreSQL database and set its direct connection URI as the API service's private `DATABASE_URL` environment variable. Do not copy the value into source control or chat.
 4. The Blueprint generates `JWT_SECRET`, sets `JWT_EXPIRES_IN`, and configures `WEB_ORIGIN` to the deployed frontend origin.
-5. To enable the demo seed, use a dedicated demo-only Neon database with no real-user or sensitive data. Set `DEMO_SEED_ENABLED=true` and distinct `DEMO_LEARNER_PASSWORD` and `DEMO_MENTOR_PASSWORD` values (at least 16 characters) as private environment variables. API startup applies migrations and runs the idempotent seed.
+5. To enable the demo seed, use a dedicated demo-only Neon database with no real-user or sensitive data. Set `DEMO_SEED_ENABLED=true` and distinct `DEMO_LEARNER_PASSWORD` and `DEMO_MENTOR_PASSWORD` values (at least 16 characters) as private environment variables. API startup applies migrations and runs the idempotent seed. This configuration has been applied to the capstone demo service.
 6. Deploy both services and verify the checks below.
 
 ## Verification performed
 
 - Render reports the API and static frontend as deployed.
-- `GET /health` returned HTTP 200.
-- Frontend `/` and `/login` returned HTTP 200, including a direct request to `/login` for SPA route fallback.
-- An `OPTIONS` preflight from the deployed frontend origin returned HTTP 204 and the expected `Access-Control-Allow-Origin`.
-- Prior live API smoke tests covered registration, login, and authenticated `GET /users/me`. The new seed configuration has not been applied to the live service or database in this workspace session.
+- The seed-enabled API deployment log confirms migrations ran, `prisma:seed` completed successfully, and NestJS started.
+- Live `GET /health` returned HTTP 200.
+- Live `GET /mentors` returned two seeded mentor profiles.
+- The frontend root and `/profile` route and its profile JavaScript bundle were previously verified as available; the static site remains live from its existing deployment.
+- Local verification passed: 15 API unit tests, 4 HTTP end-to-end tests, API/web lint, and API/web production builds. The journey tests use an in-memory Prisma test double.
+- The seed was run twice against a disposable local PostgreSQL database; the representative record counts remained stable.
 
-Full multi-page browser acceptance and accessibility testing remain to be completed.
+The public health and mentor-directory checks are read-only production smoke tests. The authenticated request, acceptance, and scheduling flow has not been independently run against the production database. Full automated browser acceptance and accessibility testing remain future work.
 
 ## Latest confirmed production release
 
-The Render API and frontend were manually deployed from commit `4784954` (`feat: add self-service mentor profiles`).
+The Render API seed-enabled release is commit `3ec32a6` (`Add demo seed and mentorship journey coverage`). The static frontend remains on its existing deployment from commit `4784954` (`feat: add self-service mentor profiles`); no frontend source changed in the seed release.
 
-- API `GET /health` returned HTTP 200 after deployment.
+- API `GET /health` returned HTTP 200.
+- API `GET /mentors` returned two seeded mentor profiles.
+- Render logs confirm the migration command, successful seed execution, and NestJS startup.
 - The live Swagger document includes `PATCH /profiles/me`, `GET /admin/users`, and `PATCH /sessions/{id}`.
-- The production frontend returned HTTP 200 and its current entry bundle references the profile editor chunk.
-- The API deployment reported no pending database migrations; the earlier session-to-goal migration remains applied.
+- The production frontend and its profile route/bundle were previously verified as available.
 
-These checks verify deployment and route availability, not authenticated workflows with the new seed. The hosted database remains unseeded; this workspace has not pushed the seed configuration or written to the hosted database. Do not enable demo seeding against a database containing real users or sensitive data.
+The database is configured as a demo-only environment. The seed upserts fixed synthetic identities and sample workflow records; it does not delete unrelated records. Do not enable this seed against a database containing real users or sensitive data. Production verification has not included signing into the demo accounts or mutating request/session records.
 
 No schema migration is required for the profile change.
 

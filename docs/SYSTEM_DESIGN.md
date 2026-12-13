@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document status | Prototype design, aligned to the current source tree |
-| Product status | Current API/frontend deployed on Render from `4784954`, including mentor profile/skill editing; authenticated production workflow, automated browser, and accessibility testing remain pending |
+| Product status | Seed-enabled API deployed on Render from `3ec32a6`; static frontend remains live from `4784954`. Production seed and public mentor discovery were verified; authenticated workflow, automated browser, and accessibility testing remain pending |
 | Author, product owner, and engineer | Cynthia M. M. |
 | Name status | “NexMentra Technologies” and “NexMentra Connect” are proposed names pending official clearance. No registration or trademark is claimed. |
 
@@ -162,13 +162,13 @@ The repository includes API unit tests, HTTP-level core-journey tests, and a com
 | Prisma generation/schema/migrations | Prisma Client generated and both committed migrations applied successfully to a disposable local PostgreSQL 16 container. |
 | Database-backed seed verification | The seed ran twice on the isolated database with stable counts: 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. |
 | Browser end-to-end and accessibility | Manual local browser walkthrough passed for learner/mentor workflows and admin account suspension/reactivation. No automated browser suite or full accessibility audit exists yet. |
-| Public deployment / live demo | Render remains the existing deployment. The seed configuration and expanded HTTP journey tests are local changes on `main`; they have not been pushed or applied to the hosted service. Follow [DEPLOYMENT.md](../DEPLOYMENT.md) for Render configuration and verification. |
+| Public deployment / live demo | Render API release `3ec32a6` runs migrations and the idempotent demo seed at startup. Render logs confirm successful seeding, and live `GET /health` and `GET /mentors` checks passed; the mentor endpoint returned two seeded profiles. The static frontend remains on its earlier live deployment because frontend source did not change. Authenticated production request/session flows remain unverified. See [DEPLOYMENT.md](../DEPLOYMENT.md). |
 
 Suggested release gate: clean dependency install → Prisma generation and schema validation → API unit/e2e tests → web lint/build → database-backed smoke test → browser workflow test → secrets/deployment review. Record command output and environment in the final submission rather than claiming checks that have not run.
 
 ## 8. Deployment and growth path
 
-The existing demo runs on Render with Neon PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the database is provisioned separately. The local Render configuration applies migrations and runs an idempotent demo seed after demo credentials are set as secrets; local changes do not modify the hosted database. Enable seeding only with a dedicated demo database that contains no real users or sensitive data.
+The demo runs on Render with Neon PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the database is provisioned separately. The deployed API applies migrations and runs an idempotent demo seed after demo credentials are set as secrets. The seed has been applied to the dedicated demo database. It upserts synthetic records and does not delete unrelated data; never enable it for a database containing real users or sensitive data.
 
 This hosting shape is for a capstone demo only. Render Free web services sleep after 15 minutes of inactivity and can take about a minute to resume; Neon Free compute scales to zero after inactivity and has usage limits. Render Free PostgreSQL is not used because those databases expire after 30 days. Do not store real user or sensitive data on this prototype.
 

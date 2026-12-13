@@ -7,8 +7,8 @@ This is an individual submission. Cynthia Moraa Mogaka was the sole student cont
 - **Product and architecture:** Defined the mentorship and career-growth MVP scope, selected the application architecture and technology stack, and designed the relational data model.
 - **Backend:** Built NestJS REST API workflows, request validation, JWT authentication, role and ownership checks, and Prisma/PostgreSQL persistence.
 - **Frontend:** Built React and TypeScript interfaces for learner, mentor, and administrator workflows, including mentor discovery, profile editing, requests, sessions, goals, and progress.
-- **Testing and quality:** Added and ran API service/controller and HTTP journey tests; ran API/web lint and build checks and verified the demo seed against an isolated PostgreSQL database.
-- **Deployment:** Configured the Render/Neon demo seed with deployment-secret references. No production credentials are stored in the repository.
+- **Testing and quality:** Added and ran 15 API service/controller tests and 4 HTTP journey tests; ran API/web lint and build checks and verified the demo seed twice against an isolated PostgreSQL database.
+- **Deployment:** Deployed the seed-enabled API release to Render with the demo passwords supplied as private environment variables. Render logs confirm successful migration, seed execution, and API startup; live health and mentor discovery checks passed. No production credentials are stored in the repository.
 - **Documentation:** Authored the project README, deployment record, system design, presentation guide, and capstone submission.
 
 ## Evidence

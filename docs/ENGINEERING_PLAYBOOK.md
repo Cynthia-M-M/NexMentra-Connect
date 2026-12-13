@@ -9,9 +9,9 @@
 2. **Create evidence-bearing commits:** the baseline, route-splitting change, and capstone documentation are kept as separate, reviewable commits. Do not backdate or fabricate a history.
 3. **Verify the API:** locally completed—dependencies installed, Prisma Client generated, schema validated, build and tests passed, migrations applied, and a seeded database-backed smoke test passed. Repeat in CI or on a clean environment before submission.
 4. **Verify the UI:** lint/build and browser smoke checks passed for landing, mentor discovery, login/dashboard, resources, and opportunities. Still walk through the complete learner workflow and error states in a repeatable browser test, and complete accessibility checks.
-5. **Close production gaps before deployment:** review authentication/token storage, authorization tests, secrets, CORS, rate limiting, account recovery, privacy, and catalogue data.
-6. **Deploy only when approved:** choose hosting and budget, configure secret management, migrate, deploy, and verify health and a key workflow. The links remain pending until confirmed.
-7. **Prepare the presentation:** use the demo runbook, record a labeled backup, and show only captured evidence.
+5. **Production hardening:** review authentication/token storage, authorization tests, secrets, CORS, rate limiting, account recovery, privacy, and catalogue data before accepting real users.
+6. **Deployment:** the seed-enabled API release is live on Render, migrations and demo seeding were confirmed in logs, and live health/mentor-discovery checks passed. Keep production claims limited to those verified checks.
+7. **Prepare the presentation:** use the demo runbook, rehearse with the seeded demo records, record a labeled backup, and show only captured evidence.
 
 ## 2. Useful tools
 
@@ -29,7 +29,7 @@ Do not install extra tooling until the repository needs it. Prefer the existing 
 
 ## 3. Commit history and next steps
 
-The history records work performed in this workspace: an application baseline, a route-level lazy-loading optimization, capstone documentation, and the final verified repository-status update. Do not add commits for tests, CI, or deployment steps until those changes have actually been implemented and verified. Keep future commits focused and use a pull request if the confirmed GitHub workflow supports it.
+The history records the application baseline, route-level lazy-loading optimization, capstone documentation, and the seed/journey-test release (`3ec32a6`). The seed-enabled API is deployed; the static frontend remains on its previous live deployment because no frontend source changed. Keep future commits focused and use a pull request if the confirmed GitHub workflow supports it.
 
 ## 4. Agent prompts
 
@@ -57,6 +57,7 @@ Give agents bounded, non-overlapping tasks. Share the project files they need, n
 - [ ] Every commit represents work actually performed and can be explained.
 - [x] API install, Prisma generation/schema validation, build, and unit/e2e tests pass locally.
 - [x] Database-backed migration and core API smoke test pass in the local environment.
+- [x] Idempotent demo seed runs on API deployment; live seed completion and public mentor discovery verified.
 - [x] Web lint/build pass; largest emitted JavaScript chunk is 302.90 kB after route-level lazy loading.
 - [ ] Full browser acceptance and accessibility checks are complete.
 - [ ] Authorization tests cover cross-user and cross-role access.

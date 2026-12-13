@@ -18,7 +18,7 @@ NexMentra Connect is a full-stack mentorship and career-growth MVP that brings m
 
 The frontend is built with React and TypeScript. It communicates with a NestJS REST API, which uses Prisma ORM to interact with a PostgreSQL database. The application includes learner, mentor, and administrator workflows, with authentication and role and ownership checks on protected API operations.
 
-The frontend and API are deployed on Render, with PostgreSQL hosted on Neon. The hosted database is currently unseeded and contains no sample mentor or learner records.
+The frontend and API are deployed on Render, with PostgreSQL hosted on Neon. The dedicated capstone demo database has been seeded during deployment with a learner, two mentor profiles, and representative request, session, goal/progress, and resource records. The seed is idempotent and uses deployment-configured passwords; no credentials are included in this repository or submission.
 
 ## 2. UN Sustainable Development Goal Alignment
 
@@ -41,12 +41,13 @@ AI tools assisted with coding, debugging, and documentation. AI-generated sugges
 | GitHub repository | [Cynthia-M-M/NexMentra-Connect](https://github.com/Cynthia-M-M/NexMentra-Connect) |
 | Live frontend | [nexmentra-connect-web.onrender.com](https://nexmentra-connect-web.onrender.com) |
 | API health endpoint | [nexmentra-connect-api.onrender.com/health](https://nexmentra-connect-api.onrender.com/health) |
+| Live mentor directory API | [nexmentra-connect-api.onrender.com/mentors](https://nexmentra-connect-api.onrender.com/mentors) |
 | Pitch deck | [Open the Canva presentation](https://canva.link/6wuk5a3wbknbts4) |
 | Video walkthrough | [Watch the NexMentra Connect video](https://app.heygen.com/videos/nexmentra-connect-founder-product-walkthrough-066736fba1ac0a63c3fd094d120db6e4) |
 
-The API and frontend were deployed from application commit `4784954`. After deployment, the API health endpoint returned HTTP 200. The live API documentation includes the profile update route, and the deployed frontend’s `/profile` route and profile JavaScript bundle returned HTTP 200.
+The seed-enabled API release was deployed from commit `3ec32a6`. Render logs confirm that migrations completed, the seed command reported success, and the NestJS application started. The live API health endpoint returned HTTP 200, and `GET /mentors` returned two seeded mentor profiles. The static frontend remains live from commit `4784954`; it was not rebuilt for this API-only release because frontend source did not change.
 
-These checks verify deployment and route availability, not authenticated production workflows. Profile saving and the complete mentor-discovery journey have not been independently tested with an authenticated production account.
+The frontend root and profile route and the profile JavaScript bundle were previously verified as available. These production checks verify service availability and seeded public mentor discovery, not the authenticated request-and-scheduling workflow. That workflow is covered by local HTTP end-to-end tests, but has not been independently executed against the live database.
 
 ## 5. Core Features
 
@@ -60,7 +61,7 @@ These checks verify deployment and route availability, not authenticated product
 - **Administration:** Review accounts and mentorship requests; activate or suspend non-administrator accounts.
 - **API security:** Protected routes enforce authentication, role checks, and ownership checks.
 
-The application supports mentor profile editing and skill-based discovery, but the hosted database has no preloaded demo records. A mentor must register and complete their profile before appearing in the live directory.
+The deployed demo database contains two discoverable mentor profiles without requiring a reviewer to create accounts. It also contains a demo learner and a representative accepted mentorship request, scheduled session, goal/progress update, and resources. Demo account passwords are configured privately in Render and are not published in this document.
 
 ## 6. Technology Stack
 
@@ -80,15 +81,17 @@ The application supports mentor profile editing and skill-based discovery, but t
 | Check | Result |
 |---|---|
 | API service/controller tests | 15 passed |
-| HTTP-level tests | 3 passed |
+| HTTP end-to-end journey tests | 4 passed |
 | API lint and build | Passed |
 | Web lint and build | Passed |
 | Live API health endpoint | HTTP 200 |
+| Live mentor discovery | `GET /mentors` returned two seeded profiles |
+| Production seed | Render logs confirm successful execution after migrations |
 | Live API documentation | Includes profile, admin-user, and session-update routes |
 | Live frontend profile route | HTTP 200 |
 | Deployed profile JavaScript bundle | HTTP 200 |
 
-The HTTP-level tests use mocked Prisma and JWT dependencies; they are not database-backed end-to-end tests. Automated browser acceptance tests, a full accessibility review, and authenticated production profile-saving verification remain future work.
+The HTTP end-to-end journey tests use mocked Prisma and JWT dependencies; they are not database-backed tests. The seed was also run twice against a disposable PostgreSQL database locally, with stable counts on reruns. Authenticated production request/session verification, automated browser acceptance tests, and a full accessibility review remain future work.
 
 ## 8. Application Screenshots
 

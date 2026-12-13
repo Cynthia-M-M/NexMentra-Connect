@@ -13,9 +13,10 @@
 |---|---|
 | Live frontend | [nexmentra-connect-web.onrender.com](https://nexmentra-connect-web.onrender.com) |
 | API health | [nexmentra-connect-api.onrender.com/health](https://nexmentra-connect-api.onrender.com/health) |
+| Mentor directory API | [nexmentra-connect-api.onrender.com/mentors](https://nexmentra-connect-api.onrender.com/mentors) |
 | GitHub repository | [Cynthia-M-M/NexMentra-Connect](https://github.com/Cynthia-M-M/NexMentra-Connect) |
 
-The API health endpoint returns HTTP 200; the frontend root and `/login` return HTTP 200; a preflight from the deployed frontend origin returns HTTP 204. Live API registration, login, and authenticated profile lookup were also smoke-tested.
+The seed-enabled API is deployed from commit `3ec32a6`; Render logs confirm successful migration and seed startup. The live health endpoint returns HTTP 200, and the mentor directory currently returns two seeded profiles. The frontend remains live from its existing deployment; no frontend code changed in the seed release.
 
 ## Presentation links
 
@@ -38,7 +39,7 @@ Finding career advice, arranging mentorship, and following through on goals are 
 - Administrator dashboard for account oversight, safe activation/suspension, and mentorship-request monitoring
 - Role-aware API access and ownership checks
 
-The deployment configuration can create a small, synthetic demo dataset for mentor discovery and the learner workflow. Demo accounts use passwords supplied as deployment secrets; no passwords are committed to the repository. The live database is only seeded after a deployment that has the required secrets configured. Password recovery email is not configured; the recovery page clearly says no email is sent.
+The deployed demo database contains synthetic mentor and learner records and a representative request/session workflow. Demo accounts use passwords supplied as deployment secrets; no passwords are committed to the repository. The seed runs after migrations at API startup and upserts stable demo records. Password recovery email is not configured; the recovery page clearly says no email is sent.
 
 ## Course capstone alignment
 
@@ -95,7 +96,7 @@ These captures are from the deployed app:
 
 ![NexMentra Connect sign-in page](./docs/screenshots/sign-in.png)
 
-The deployment configuration seeds synthetic demo records after migrations once private demo passwords are configured. The live hosted database is only changed by a deployment; local changes here do not indicate that it has been seeded. Do not include account credentials or private data in screenshots.
+The live hosted database was seeded by the API deployment after migrations. The seed is enabled only for the dedicated demo database and requires private demo passwords. Do not include account credentials or private data in screenshots.
 
 ## Run locally
 
@@ -156,7 +157,7 @@ npm --prefix apps/web run lint
 npm run build
 ```
 
-Current checks: 15 API unit tests, 4 HTTP e2e tests, API/web lint, and API/web production builds pass. The e2e journey covers mentor discovery, learner registration/request creation, mentor acceptance, and session scheduling with an in-memory Prisma test double, not a live PostgreSQL integration. The seed was run twice against a disposable PostgreSQL database; the counts stayed at 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. The optimized web bundle is 303.19 kB.
+Current checks: 15 API unit tests, 4 HTTP end-to-end tests, API/web lint, and API/web production builds pass. The journey tests cover mentor discovery, learner registration/request creation, mentor acceptance, and session scheduling with an in-memory Prisma test double; they are not live PostgreSQL integration tests. The seed was run twice against a disposable PostgreSQL database; the counts stayed at 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. The live API mentor route returns two seeded profiles. The optimized web bundle is 303.19 kB.
 
 ## Deployment
 

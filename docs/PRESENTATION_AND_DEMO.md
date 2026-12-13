@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Presenter / project author | Cynthia M. M. |
-| Project status | The API and frontend are live on Render from `4784954`, including profile/skill editing. Authenticated production workflow testing and automated browser/accessibility testing remain pending. |
+| Project status | The seed-enabled API is live on Render from `3ec32a6`; the frontend remains live from `4784954`. The production seed and public mentor listing are verified. Authenticated production workflow testing and automated browser/accessibility testing remain pending. |
 | Name status | NexMentra Connect is a proposed name pending official clearance. |
 
 ## 1. The story
@@ -16,7 +16,7 @@ Personalize the opening only with details that are true for you. The technical s
 
 ## 2. Short pitch
 
-> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentor-reviewed requests, goal-linked sessions, and learner progress into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The current API and frontend, including mentor profile/skill editing, are deployed on Render. The hosted database is unseeded, and authenticated production acceptance and accessibility testing remain.**
+> **NexMentra Connect is a mentorship and career-growth MVP that brings mentor discovery, mentor-reviewed requests, goal-linked sessions, and learner progress into one focused workflow. It uses React and TypeScript, a NestJS REST API, Prisma, and PostgreSQL. The API and frontend are live on Render. The dedicated demo database is seeded with learner and mentor records; the public mentor directory returns two profiles. Authenticated production workflow acceptance and accessibility testing remain to be completed.**
 
 ## 3. Suggested presentation
 
@@ -47,19 +47,20 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 ### Before presenting
 
 - For the local walkthrough, start PostgreSQL, apply migrations, and use local demo data.
-- For the live walkthrough, follow [the deployment record](../DEPLOYMENT.md). The hosted database is not seeded; register demo accounts as needed. Never show credentials, secrets, or personal data on screen.
+- For the live walkthrough, follow [the deployment record](../DEPLOYMENT.md). Use the seeded demo accounts and sample workflow; their passwords are private Render environment values and must not be shown on screen. Never display secrets or personal data.
 - Confirm each step below against the actual running build. Keep a second browser tab on the API health response.
 - Prepare screenshots or a short recording as backup; do not imply a recording is a live deployment.
 
 ### Suggested flow
 
 1. Start on the landing page and state the target user and core problem.
-2. Open mentor discovery and show the catalogue/search interface.
-3. Sign in as a learner and show the dashboard's requests, sessions, and goals.
+2. Open mentor discovery and show the two pre-seeded mentor profiles and search/filter interface.
+3. If using the authenticated demo, sign in with the learner demo account and show the seeded request, scheduled session, goal, and progress update.
 4. Demonstrate goal creation and a progress update; explain that the API updates the goal state with the recorded progress.
-5. To test profile-based mentor discovery, register a mentor, add skills through the live profile page, then confirm the account appears in discovery. This authenticated production flow has not yet been verified.
-6. Show the live API health endpoint. Use Swagger only in a local environment if it is available.
-7. Close with one honest limitation and the next validation step.
+5. Explain that mentor registration/profile editing is an additional path; do not claim it was part of the production smoke test.
+6. Show the live API health endpoint and mentor directory. Use Swagger only in a local environment if it is available.
+7. Distinguish the automated local request/acceptance/scheduling tests from production verification: live health and seeded mentor discovery are verified, but the authenticated workflow has not been independently exercised against production.
+8. Close with one honest limitation and the next validation step.
 
 **Fallback:** If the database, API, or network fails, switch to the prepared recording/screenshots and label them as a local prototype walkthrough. Do not live-edit code or expose credentials during the presentation.
 
@@ -68,7 +69,7 @@ PostgreSQL — users/profiles, requests, sessions, goals/progress, catalogues
 - “The UI is a client of the API; route hiding is not my security boundary.”
 - “The API verifies the token and re-reads the account role/status before protected work.”
 - “Requests and sessions are relational records, so participant relationships and status transitions matter.”
-- “The deployed release includes mentor request decisions, admin account controls, goal-linked sessions, notes, completion, and profile skill editing. I verified the deployed routes and bundle; authenticated production acceptance remains a next check.”
+- “The deployed API release runs migrations and the idempotent demo seed. I verified the live health endpoint and two seeded mentor profiles; the core request-and-scheduling journey is covered by local HTTP tests but has not been independently run against the production database.”
 - “Password recovery email is not configured, some resource links are examples, and the free-tier service may cold-start.”
 
 ## 6. Evidence to show or link
