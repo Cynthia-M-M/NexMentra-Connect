@@ -13,4 +13,8 @@ apps/api/CLAUDE.md
 apps/api/README.md
 apps/web/README.md
 openshift-secrets.env
+playwright-report/
+test-results/
+e2e/cypress/screenshots/
+e2e/cypress/videos/
 

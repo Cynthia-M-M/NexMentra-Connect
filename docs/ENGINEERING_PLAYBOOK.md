@@ -59,8 +59,8 @@ Give agents bounded, non-overlapping tasks. Share the project files they need, n
 - [x] Database-backed migration and core API smoke test pass in the local environment.
 - [x] Idempotent demo seed runs on API deployment; live seed completion and public mentor discovery verified.
 - [x] Web lint/build pass; largest emitted JavaScript chunk is 302.90 kB after route-level lazy loading.
-- [ ] Full browser acceptance and accessibility checks are complete.
-- [ ] Authorization tests cover cross-user and cross-role access.
+- [x] Full-stack Playwright and Cypress browser E2E suites pass against real PostgreSQL 16; WCAG accessibility audit remains optional future work.
+- [x] Real PostgreSQL authorization tests (`test:e2e:db`) cover cross-user and cross-role access.
 - [x] Known prototype limitations and security follow-ups are visible in docs.
 - [ ] Demo is rehearsed and has a clearly labeled fallback.
 - [x] Confirm the exact GitHub remote and push `main`; verify any deployment link before including it.

@@ -49,9 +49,9 @@ NexMentra Connect is a solo, SDG 4-aligned mentorship and career-growth project.
 |---|---|
 | Core functionality | Filterable mentor discovery, mentor-reviewed requests, goal-linked sessions, progress tracking, searchable catalogues, and an administrator account/request dashboard. |
 | Code quality & Git | TypeScript codebase and truthful solo contribution log. Do not claim multi-contributor history or peer review. |
-| Testing & deployment | Unit/HTTP-level tests, public frontend and API, and deployment checks documented below and in [DEPLOYMENT.md](./DEPLOYMENT.md). Full browser acceptance and accessibility testing remain outstanding. |
-| UI/UX | Responsive React interface; mobile navigation has been verified at narrow viewport sizes. Full accessibility review remains outstanding. |
-| Advanced feature | Integrated mentorship journey linking requests and mentor responses to goal-linked sessions and learner progress. Manual local two-role browser walkthrough passed; automated browser tests remain outstanding. |
+| Testing & deployment | Unit tests, mocked HTTP e2e tests, real PostgreSQL API e2e tests, Playwright and Cypress full-stack browser suites, public frontend/API, and deployment checks documented below and in [DEPLOYMENT.md](./DEPLOYMENT.md). Full accessibility audit remains outstanding. |
+| UI/UX | Responsive React interface with visual evidence of registration, sign-in, mentor discovery, request acceptance, session notes, goal tracking, and profile editing in `docs/screenshots/`. Full accessibility review remains outstanding. |
+| Advanced feature | Integrated mentorship journey linking requests and mentor responses to goal-linked sessions and learner progress, verified end-to-end against PostgreSQL with Playwright and Cypress. |
 | Presentation & documentation | README, deployment record, system design, demo guide, and individual contribution log. |
 
 The later Week 6 submission rubric assigns weights of 25%, 5%, 5%, 10%, 5%, and 50% respectively. The LMS-specific catalog/borrowing/space-booking examples in the course materials are not requirements for this SDG-aligned project under that brief.
@@ -65,7 +65,7 @@ The later Week 6 submission rubric assigns weights of 25%, 5%, 5%, 10%, 5%, and 
 | Data access | Prisma 6.19.3 | Typed schema and client for relational application records and migrations |
 | Database | PostgreSQL | Relational users, profiles, requests, sessions, goals, and progress |
 | Authentication | JWT and bcryptjs | Bearer-token API access with hashed passwords |
-| Tests | Vitest 4.1.12 and Supertest 7.3.2 | Focused service and HTTP-level tests for risky API behavior |
+| Tests | Vitest 4.1.12, Supertest 7.3.2, Playwright, Cypress | Service unit tests, database-backed API integration tests, and full-stack browser E2E suites |
 | Hosting | Render and Neon | Free-tier static frontend/API hosting with a separate PostgreSQL provider |
 
 See [System Design](./docs/SYSTEM_DESIGN.md) for the architecture and trade-offs, including prototype limitations.
@@ -86,7 +86,7 @@ React static build ── Render static site
 
 ## Screenshots
 
-These captures are from the deployed app:
+`registration.png` and `sign-in.png` were captured from the deployed app; the remaining workflow screenshots were captured from the built web app running against the compiled NestJS API and seeded PostgreSQL 16 database during Playwright E2E verification:
 
 ### Registration
 
@@ -95,6 +95,30 @@ These captures are from the deployed app:
 ### Sign in
 
 ![NexMentra Connect sign-in page](./docs/screenshots/sign-in.png)
+
+### Mentor discovery & search
+
+![NexMentra Connect mentor discovery page](./docs/screenshots/mentor-discovery.png)
+
+### Learner mentorship requests
+
+![NexMentra Connect learner dashboard requests](./docs/screenshots/learner-dashboard-requests.png)
+
+### Mentor request review & acceptance
+
+![NexMentra Connect mentor dashboard requests](./docs/screenshots/mentor-dashboard-requests.png)
+
+### Session scheduling & notes
+
+![NexMentra Connect session notes and linked goal progress](./docs/screenshots/session-notes.png)
+
+### Goal tracking & progress updates
+
+![NexMentra Connect learner goal tracking](./docs/screenshots/goal-tracking.png)
+
+### Self-service profile editing
+
+![NexMentra Connect mentor profile management](./docs/screenshots/profile-management.png)
 
 The live hosted database was seeded by the API deployment after migrations. The seed is enabled only for the dedicated demo database and requires private demo passwords. Do not include account credentials or private data in screenshots.
 
@@ -153,11 +177,22 @@ From the repository root:
 ```bash
 npm test
 npm --prefix apps/api run test:e2e
+npm run test:e2e:db
+npm run test:e2e:playwright
+npm run test:e2e:cypress
+npm run test:e2e:render
+npm --prefix apps/api run lint
 npm --prefix apps/web run lint
 npm run build
 ```
 
-Current checks: 15 API unit tests, 4 HTTP end-to-end tests, API/web lint, and API/web production builds pass. The journey tests cover mentor discovery, learner registration/request creation, mentor acceptance, and session scheduling with an in-memory Prisma test double; they are not live PostgreSQL integration tests. The seed was run twice against a disposable PostgreSQL database; the counts stayed at 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. The live API mentor route returns two seeded profiles. The optimized web bundle is 303.19 kB.
+Current checks: 15 API unit tests, 4 mocked HTTP end-to-end tests, 1 comprehensive PostgreSQL-backed API integration test (`test:e2e:db`, covering auth/RBAC, ownership checks, request transitions, goal-linked sessions, and admin suspension), 2 Playwright full-stack browser E2E tests, 2 Cypress full-stack browser E2E tests, API/web lint, and API/web production builds pass locally against PostgreSQL 16. `npm run test:e2e:render` also passed live Playwright and Cypress verification against `https://nexmentra-connect-web.onrender.com` and `https://nexmentra-connect-api.onrender.com` (health, seeded mentor discovery/filters, resources, and auth gating).
+
+To also run the authenticated seeded learner-to-mentor workflow against the live Render deployment with your private demo passwords:
+
+```bash
+DEMO_LEARNER_PASSWORD="<learner-pass>" DEMO_MENTOR_PASSWORD="<mentor-pass>" npm run test:e2e:render
+```
 
 ## Deployment
 

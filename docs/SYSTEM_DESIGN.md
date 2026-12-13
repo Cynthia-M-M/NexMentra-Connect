@@ -90,7 +90,7 @@ The web client and API are separate applications in one project. The browser cal
 | NestJS 11 | Modular, typed REST API with guards, DTO validation, and Swagger integration. | A structured framework adds setup overhead relative to a tiny single-purpose API. |
 | Prisma 6 + PostgreSQL | Relational entities and constraints suit user-owned requests, sessions, and goals; Prisma makes persistence explicit. | Requires migrations and a running database; production backup and migration policy are not yet established. |
 | JWT + bcryptjs | Simple stateless bearer authentication for a local MVP; passwords are hashed rather than stored directly. | `localStorage` access-token storage and lack of revocation are demo-level choices, not a production security design. |
-| Vitest + Supertest | Fast API unit and HTTP-level tests using the project's existing TypeScript setup. | Current test setup uses mocked dependencies; it does not prove a live PostgreSQL integration. |
+| Vitest, Supertest, Playwright, Cypress | Fast API unit tests, PostgreSQL-backed integration tests, and full-stack browser E2E suites across both Playwright and Cypress. | Full WCAG accessibility audit and live-credentialed Render E2E execution remain optional follow-ups (supported via `E2E_BASE_URL` / `CYPRESS_BASE_URL`). |
 
 This stack favors a clear end-to-end learning path—from typed UI to validated HTTP boundary to relational persistence—without introducing cloud services before the core workflow is verified.
 
@@ -156,13 +156,13 @@ The repository includes API unit tests, HTTP-level core-journey tests, and a com
 
 | Check | Current evidence |
 |---|---|
-| Web production build and lint | Passed locally for the current source. Manual two-role browser walkthrough passed locally; automated browser acceptance and accessibility testing remain pending. |
+| Web production build and lint | Passed locally for the current source. Largest emitted chunk is `index-*.js` at 303.19 kB after route-level lazy loading. |
 | API dependency install/build | API production build passed; Prisma Client generated. |
-| API unit/e2e tests | 15 API unit tests and 4 HTTP e2e tests passed. The core journey test uses an in-memory Prisma substitute, not a live database. |
-| Prisma generation/schema/migrations | Prisma Client generated and both committed migrations applied successfully to a disposable local PostgreSQL 16 container. |
-| Database-backed seed verification | The seed ran twice on the isolated database with stable counts: 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. |
-| Browser end-to-end and accessibility | Manual local browser walkthrough passed for learner/mentor workflows and admin account suspension/reactivation. No automated browser suite or full accessibility audit exists yet. |
-| Public deployment / live demo | Render API release `3ec32a6` runs migrations and the idempotent demo seed at startup. Render logs confirm successful seeding, and live `GET /health` and `GET /mentors` checks passed; the mentor endpoint returned two seeded profiles. The static frontend remains on its earlier live deployment because frontend source did not change. Authenticated production request/session flows remain unverified. See [DEPLOYMENT.md](../DEPLOYMENT.md). |
+| API unit & mocked e2e tests | 15 API unit tests and 4 mocked HTTP e2e tests passed. |
+| Real PostgreSQL API e2e (`test:e2e:db`) | 1 comprehensive integration test passed against PostgreSQL 16 (auth/RBAC, ownership checks, goal-linked sessions, and admin suspension). |
+| Playwright & Cypress browser E2E | 2 Playwright specs and 2 Cypress specs passed against the compiled API, built frontend, and PostgreSQL 16. |
+| Database-backed seed verification | The seed ran against PostgreSQL 16 and populated 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. |
+| Public deployment / live demo | Render API release `3ec32a6` runs migrations and the idempotent demo seed at startup; live `GET /health` and `GET /mentors` checks passed. Authenticated browser suites support targeting Render via `E2E_BASE_URL` / `CYPRESS_BASE_URL` with private demo passwords. See [DEPLOYMENT.md](../DEPLOYMENT.md). |
 
 Suggested release gate: clean dependency install → Prisma generation and schema validation → API unit/e2e tests → web lint/build → database-backed smoke test → browser workflow test → secrets/deployment review. Record command output and environment in the final submission rather than claiming checks that have not run.
 

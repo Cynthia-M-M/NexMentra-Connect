@@ -10,7 +10,7 @@
 | Programme | Power Learn Project (PLP) – Software Engineering (Full-Stack Track) |
 | Project name | NexMentra Connect |
 | Submission type | Individual / Solo Project |
-| Submission date | 12 December 2026 |
+| Submission date | 13 December 2026 |
 
 ## 1. Project Overview
 
@@ -45,9 +45,9 @@ AI tools assisted with coding, debugging, and documentation. AI-generated sugges
 | Pitch deck | [Open the Canva presentation](https://canva.link/6wuk5a3wbknbts4) |
 | Video walkthrough | [Watch the NexMentra Connect video](https://app.heygen.com/videos/nexmentra-connect-founder-product-walkthrough-066736fba1ac0a63c3fd094d120db6e4) |
 
-The seed-enabled API release was deployed from commit `3ec32a6`. Render logs confirm that migrations completed, the seed command reported success, and the NestJS application started. The live API health endpoint returned HTTP 200, and `GET /mentors` returned two seeded mentor profiles. The static frontend remains live from commit `4784954`; it was not rebuilt for this API-only release because frontend source did not change.
+The seed-enabled API release was deployed from commit `3ec32a6`. Render logs confirm that migrations completed, the seed command reported success, and the NestJS application started. Live `GET /health` returns HTTP 200, live `GET /mentors` returns two seeded mentor profiles (`David Kimani` and `Zuri Okafor`), and the live frontend at [nexmentra-connect-web.onrender.com](https://nexmentra-connect-web.onrender.com) returns HTTP 200. The static frontend remains live from commit `4784954`.
 
-The frontend root and profile route and the profile JavaScript bundle were previously verified as available. These production checks verify service availability and seeded public mentor discovery, not the authenticated request-and-scheduling workflow. That workflow is covered by local HTTP end-to-end tests, but has not been independently executed against the live database.
+End-to-end database-backed API integration tests (`test:e2e:db`), Playwright browser tests, and Cypress browser tests verify the complete authenticated mentorship workflow against a live PostgreSQL 16 database locally. Live browser smoke checks in both Playwright and Cypress verify the deployed Render frontend and public Neon-backed mentor and resource endpoints; running the authenticated seeded learner-to-mentor test directly against Render is supported via `npm run test:e2e:render` when supplied with the private `DEMO_LEARNER_PASSWORD` and `DEMO_MENTOR_PASSWORD` environment variables.
 
 ## 5. Core Features
 
@@ -73,17 +73,22 @@ The deployed demo database contains two discoverable mentor profiles without req
 | Data access | Prisma ORM | Type-safe database access and migrations |
 | Database | PostgreSQL on Neon | Relational storage for users, profiles, requests, sessions, goals, and progress |
 | Authentication | JWT and bcryptjs | Bearer-token authentication and hashed passwords |
-| Testing | Vitest and Supertest | API service and HTTP-level tests |
+| Testing | Vitest, Supertest, Playwright, Cypress | API unit/integration tests and full-stack browser E2E suites |
 | Hosting | Render and Neon | Frontend/API deployment and hosted PostgreSQL |
 
 ## 7. Testing and Production Verification
 
 | Check | Result |
 |---|---|
-| API service/controller tests | 15 passed |
-| HTTP end-to-end journey tests | 4 passed |
+| API service/controller unit tests | 15 passed |
+| HTTP end-to-end tests (mocked Prisma) | 4 passed |
+| Real PostgreSQL API e2e integration test (`test:e2e:db`) | 1 passed (auth/RBAC, ownership checks, goal-linked sessions, admin suspension) |
+| Playwright full-stack browser E2E (`test:e2e:playwright`) | 2 passed against real PostgreSQL + built API/web |
+| Cypress full-stack browser E2E (`test:e2e:cypress`) | 2 passed against real PostgreSQL + built API/web |
 | API lint and build | Passed |
 | Web lint and build | Passed |
+| Playwright live Render verification (`test:e2e:render`) | 1 passed (live health, seeded mentors, filters, resources, auth gating); seeded login spec ready with live credentials |
+| Cypress live Render verification (`test:e2e:render`) | 1 passed (live health, seeded mentors, filters, resources, auth gating); seeded login spec ready with live credentials |
 | Live API health endpoint | HTTP 200 |
 | Live mentor discovery | `GET /mentors` returned two seeded profiles |
 | Production seed | Render logs confirm successful execution after migrations |
@@ -91,17 +96,43 @@ The deployed demo database contains two discoverable mentor profiles without req
 | Live frontend profile route | HTTP 200 |
 | Deployed profile JavaScript bundle | HTTP 200 |
 
-The HTTP end-to-end journey tests use mocked Prisma and JWT dependencies; they are not database-backed tests. The seed was also run twice against a disposable PostgreSQL database locally, with stable counts on reruns. Authenticated production request/session verification, automated browser acceptance tests, and a full accessibility review remain future work.
+All database-backed API integration tests and Playwright/Cypress browser E2E tests run locally against a live PostgreSQL 16 instance, compiled NestJS API, and built Vite frontend. Both Playwright and Cypress suites also support targeting the live Render deployment via `E2E_BASE_URL` / `CYPRESS_BASE_URL` and private `DEMO_LEARNER_PASSWORD` / `DEMO_MENTOR_PASSWORD` environment variables. A full WCAG accessibility audit remains future work.
 
 ## 8. Application Screenshots
 
+Registration and sign-in screenshots were captured from the live deployed application; mentor discovery, request review, session notes, goal tracking, and profile management screenshots were captured from the built application against the NestJS API and seeded PostgreSQL 16 database during Playwright E2E verification. All captures are stored under `docs/screenshots/`:
+
 ### Registration
 
-![NexMentra Connect registration page](https://raw.githubusercontent.com/Cynthia-M-M/NexMentra-Connect/main/docs/screenshots/registration.png)
+![NexMentra Connect registration page](./screenshots/registration.png)
 
 ### Sign in
 
-![NexMentra Connect sign-in page](https://raw.githubusercontent.com/Cynthia-M-M/NexMentra-Connect/main/docs/screenshots/sign-in.png)
+![NexMentra Connect sign-in page](./screenshots/sign-in.png)
+
+### Mentor discovery and search
+
+![NexMentra Connect mentor discovery page](./screenshots/mentor-discovery.png)
+
+### Learner mentorship requests
+
+![NexMentra Connect learner dashboard requests](./screenshots/learner-dashboard-requests.png)
+
+### Mentor request review and acceptance
+
+![NexMentra Connect mentor dashboard requests](./screenshots/mentor-dashboard-requests.png)
+
+### Session scheduling and notes
+
+![NexMentra Connect session notes and linked goal progress](./screenshots/session-notes.png)
+
+### Goal tracking and progress updates
+
+![NexMentra Connect learner goal tracking](./screenshots/goal-tracking.png)
+
+### Self-service profile editing
+
+![NexMentra Connect mentor profile management](./screenshots/profile-management.png)
 
 ## 9. Individual Contribution and Reflection
 
@@ -111,7 +142,7 @@ As the sole student contributor, I designed and implemented NexMentra Connect ac
 - **Backend engineering:** Implemented NestJS API routes, validation DTOs, authentication, and authorization rules.
 - **Frontend engineering:** Built React and TypeScript interfaces for learners, mentors, administrators, and profile editing.
 - **Core feature delivery:** Implemented mentor discovery, mentorship requests, sessions, goal tracking, and progress workflows.
-- **Quality and deployment:** Added API tests, verified frontend and API builds, configured Render and Neon deployment, and authored project documentation.
+- **Quality and deployment:** Added API unit tests, real PostgreSQL API integration tests (`test:e2e:db`), Playwright and Cypress full-stack browser E2E suites, verified frontend and API builds, captured workflow screenshots, configured Render and Neon deployment, and authored project documentation.
 
 Developing NexMentra Connect strengthened my understanding of how frontend workflows, API boundaries, authorization rules, and relational data design fit together. Deployment work also provided practical experience configuring services, validating API health, and verifying a production frontend against its backend.
 

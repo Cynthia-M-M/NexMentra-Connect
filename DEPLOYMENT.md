@@ -24,10 +24,11 @@ The app is hosted on Render Free; PostgreSQL is hosted separately on Neon Free. 
 - Live `GET /health` returned HTTP 200.
 - Live `GET /mentors` returned two seeded mentor profiles.
 - The frontend root and `/profile` route and its profile JavaScript bundle were previously verified as available; the static site remains live from its existing deployment.
-- Local verification passed: 15 API unit tests, 4 HTTP end-to-end tests, API/web lint, and API/web production builds. The journey tests use an in-memory Prisma test double.
+- Local verification passed: 15 API unit tests, 4 mocked HTTP e2e tests, 1 real PostgreSQL-backed API e2e test (`npm run test:e2e:db`), 2 Playwright full-stack browser E2E tests (`npm run test:e2e:playwright`), 2 Cypress full-stack browser E2E tests (`npm run test:e2e:cypress`), API/web lint, and API/web production builds.
+- The Playwright and Cypress suites also support targeting the live deployment (`E2E_BASE_URL` / `CYPRESS_BASE_URL`) when supplied with the private `DEMO_LEARNER_PASSWORD` and `DEMO_MENTOR_PASSWORD` environment variables.
 - The seed was run twice against a disposable local PostgreSQL database; the representative record counts remained stable.
 
-The public health and mentor-directory checks are read-only production smoke tests. The authenticated request, acceptance, and scheduling flow has not been independently run against the production database. Full automated browser acceptance and accessibility testing remain future work.
+The public health and mentor-directory checks are read-only production smoke tests. Full-stack Playwright, Cypress, and PostgreSQL integration suites have been verified locally against PostgreSQL 16; running the authenticated seeded workflow directly against Render requires supplying the private Render demo account passwords at runtime. Full accessibility auditing remains future work.
 
 ## Latest confirmed production release
 

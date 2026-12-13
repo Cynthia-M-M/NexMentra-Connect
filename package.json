@@ -6,8 +6,18 @@
     "dev:web": "npm --prefix apps/web run dev",
     "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",
     "test": "npm --prefix apps/api run test",
+    "test:e2e:db": "npm --prefix apps/api run test:e2e:db",
+    "test:e2e:playwright": "node e2e/run-e2e.mjs playwright",
+    "test:e2e:cypress": "node e2e/run-e2e.mjs cypress",
+    "test:e2e:render": "node e2e/run-e2e.mjs render",
+    "test:e2e": "npm run test:e2e:db && npm run test:e2e:playwright && npm run test:e2e:cypress",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
     "db:seed": "npm --prefix apps/api run prisma:seed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "cypress": "^16.5.1",
+    "typescript": "^7.0.2"
   }
 }
