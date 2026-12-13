@@ -65,7 +65,7 @@ describe('AppService mentorship workflow', () => {
       { sub: 'learner-1', role: Role.LEARNER },
       {
         requestId: 'request-1',
-        scheduledAt: '2026-12-13T10:00:00.000Z',
+        scheduledAt: new Date(Date.now() + 86_400_000).toISOString(),
         durationMinutes: 60,
         goalId: 'goal-1',
       },

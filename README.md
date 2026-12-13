@@ -38,7 +38,7 @@ Finding career advice, arranging mentorship, and following through on goals are 
 - Administrator dashboard for account oversight, safe activation/suspension, and mentorship-request monitoring
 - Role-aware API access and ownership checks
 
-Hosted accounts are created through registration; the hosted database was not seeded. Password recovery email is not configured; the recovery page clearly says no email is sent.
+The deployment configuration can create a small, synthetic demo dataset for mentor discovery and the learner workflow. Demo accounts use passwords supplied as deployment secrets; no passwords are committed to the repository. The live database is only seeded after a deployment that has the required secrets configured. Password recovery email is not configured; the recovery page clearly says no email is sent.
 
 ## Course capstone alignment
 
@@ -95,7 +95,7 @@ These captures are from the deployed app:
 
 ![NexMentra Connect sign-in page](./docs/screenshots/sign-in.png)
 
-The hosted database is not seeded with sample mentor or learner records. Do not include account credentials or private data in screenshots.
+The deployment configuration seeds synthetic demo records after migrations once private demo passwords are configured. The live hosted database is only changed by a deployment; local changes here do not indicate that it has been seeded. Do not include account credentials or private data in screenshots.
 
 ## Run locally
 
@@ -123,10 +123,15 @@ Start PostgreSQL and apply the local schema:
 npm run db:up
 npm --prefix apps/api run prisma:generate
 npm --prefix apps/api run prisma:migrate
+```
+
+Set `DEMO_SEED_ENABLED=true` and distinct `DEMO_LEARNER_PASSWORD` and `DEMO_MENTOR_PASSWORD` values (at least 16 characters each) in `apps/api/.env` before running the demo seed. Keep them private.
+
+```bash
 npm --prefix apps/api run prisma:seed
 ```
 
-The seed command is for local development only. **Do not run it against the hosted database.**
+The seed is idempotent and only upserts records with fixed demo identifiers; it does not delete existing users or application data. The same seed runs at startup in the explicitly configured demo deployments after migrations. Do not enable it for an environment that should not contain demo accounts.
 
 Run the API and web client in separate terminals:
 
@@ -151,13 +156,11 @@ npm --prefix apps/web run lint
 npm run build
 ```
 
-The current local checks passed: 15 API service/controller tests, 3 HTTP-level tests, API lint/build, and web lint/build. Service tests cover request ownership, goal ownership, future session scheduling, session notes, completion, participant access, admin account safeguards, and profile skill persistence. HTTP-level tests use mocked Prisma/JWT dependencies; they are not database-backed end-to-end tests. Manual local browser testing verified learner/mentor workflows and admin account suspension/reactivation; mentor filters, catalogue filters, goal-linked sessions, notes/completion, and mentor visibility of linked progress were also checked. Automated browser tests and a full accessibility review remain outstanding.
-
-The API and frontend were manually deployed to Render from commit `4784954`. API health returned HTTP 200, Swagger includes the profile update route, and the deployed frontend bundle includes the profile editor. The hosted database is not seeded; create demo accounts through registration and update a mentor profile before demonstrating discovery. Production profile saving with a newly registered account has not been separately exercised.
+Current checks: 15 API unit tests, 4 HTTP e2e tests, API/web lint, and API/web production builds pass. The e2e journey covers mentor discovery, learner registration/request creation, mentor acceptance, and session scheduling with an in-memory Prisma test double, not a live PostgreSQL integration. The seed was run twice against a disposable PostgreSQL database; the counts stayed at 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. The optimized web bundle is 303.19 kB.
 
 ## Deployment
 
-The Render Blueprint is in [`render.yaml`](./render.yaml); deployment history and verification steps are in [`DEPLOYMENT.md`](./DEPLOYMENT.md). The API uses Neon PostgreSQL through a private Render `DATABASE_URL`; `WEB_ORIGIN` is configured for the deployed frontend. Production startup applies committed migrations with `prisma migrate deploy`.
+The Render Blueprint is in [`render.yaml`](./render.yaml), and deployment verification steps are in [`DEPLOYMENT.md`](./DEPLOYMENT.md). The API applies committed migrations and can run the idempotent demo seed at startup when demo seeding is explicitly enabled. Configure unique demo passwords as platform secrets; never put the values in source control. Use a dedicated demo database, not a database containing real users or sensitive data. The Render API uses PostgreSQL through a private `DATABASE_URL`; `WEB_ORIGIN` is restricted to the deployed frontend.
 
 Render's free web service can sleep after inactivity and take about a minute to wake. Neon Free compute scales to zero and has usage limits. This is a capstone demo, not a production service for real or sensitive user data.
 

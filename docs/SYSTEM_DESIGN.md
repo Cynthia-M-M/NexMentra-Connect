@@ -71,8 +71,9 @@ The resources and opportunities catalogues are supporting discovery experiences;
                    │ Prisma 6
                    ▼
 ┌─────────────────────────────────────┐
-│ PostgreSQL                          │
-│ Local Docker Compose; Neon for demo │
+│ PostgreSQL 16                       │
+│ Local Docker Compose; managed DB    │
+│ via Render/Neon                     │
 └─────────────────────────────────────┘
 ```
 
@@ -147,27 +148,27 @@ Before accepting real or sensitive user data:
 6. Define consent, data retention/deletion, logging redaction, backups, incident response, and operational monitoring.
 7. Verify catalogue links/content and use non-sensitive demo data.
 
-The local `.env.example` and Compose credentials are for development only. Do not copy them into a public deployment.
+The local `.env.example` and Compose credentials are for development only. Do not copy them into a public deployment. Demo account passwords are supplied through deployment secrets and must never be embedded in the seed or manifests.
 
 ## 7. Quality and verification plan
 
-The repository includes API unit and HTTP-level test commands and a combined production build. Tests that mock Prisma/JWT are useful for deterministic route behavior, but they are not database integration tests.
+The repository includes API unit tests, HTTP-level core-journey tests, and a combined production build. The journey tests exercise discovery, registration, request acceptance, and session scheduling over HTTP with a deterministic in-memory Prisma substitute; they do not prove a live PostgreSQL integration.
 
 | Check | Current evidence |
 |---|---|
 | Web production build and lint | Passed locally for the current source. Manual two-role browser walkthrough passed locally; automated browser acceptance and accessibility testing remain pending. |
-| API dependency install/build | Dependencies installed; Prisma Client generated; NestJS production build passed. |
-| API unit/e2e tests | Passed: 14 service/unit tests and 3 HTTP-level tests. Service tests cover mentor request ownership, learner goal ownership, future session scheduling, session access, notes, completion, and administrator account safeguards; HTTP tests use mocked Prisma/JWT dependencies. |
-| Prisma generation/schema/migrations | Client generation and schema validation passed; the session-goal migration was applied to local PostgreSQL. |
-| Database-backed feature workflow | Passed locally: registration, mentor acceptance, learner goal/progress, goal-linked session, mentor-visible progress, notes, and completion. |
-| Browser end-to-end and accessibility | Manual local browser workflow passed for learner/mentor features, admin account suspension/reactivation, mentor/catalogue filters, goals, sessions, notes, and completion. No automated browser suite or full accessibility audit exists yet. |
-| Public deployment / live demo | The existing deployment is live: [frontend](https://nexmentra-connect-web.onrender.com) and [API health](https://nexmentra-connect-api.onrender.com/health). After `22eedab` was pushed, health still returned HTTP 200 but the served frontend bundle and API Swagger document did not contain the new features. The latest source and migration are pushed but not deployed; follow [DEPLOYMENT.md](../DEPLOYMENT.md) before demonstrating them live. |
+| API dependency install/build | API production build passed; Prisma Client generated. |
+| API unit/e2e tests | 15 API unit tests and 4 HTTP e2e tests passed. The core journey test uses an in-memory Prisma substitute, not a live database. |
+| Prisma generation/schema/migrations | Prisma Client generated and both committed migrations applied successfully to a disposable local PostgreSQL 16 container. |
+| Database-backed seed verification | The seed ran twice on the isolated database with stable counts: 3 users, 3 profiles, 4 skills, 1 request, 1 session, 1 goal, 1 progress update, and 2 resources. |
+| Browser end-to-end and accessibility | Manual local browser walkthrough passed for learner/mentor workflows and admin account suspension/reactivation. No automated browser suite or full accessibility audit exists yet. |
+| Public deployment / live demo | Render remains the existing deployment. The seed configuration and expanded HTTP journey tests are local changes on `main`; they have not been pushed or applied to the hosted service. Follow [DEPLOYMENT.md](../DEPLOYMENT.md) for Render configuration and verification. |
 
 Suggested release gate: clean dependency install → Prisma generation and schema validation → API unit/e2e tests → web lint/build → database-backed smoke test → browser workflow test → secrets/deployment review. Record command output and environment in the final submission rather than claiming checks that have not run.
 
 ## 8. Deployment and growth path
 
-The existing demo runs on a Render free static frontend and Node web service, with Neon Free PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the Neon database is provisioned separately. Its direct connection string is stored as the API's `DATABASE_URL` secret, the API starts with `prisma migrate deploy`, and the Blueprint sets `WEB_ORIGIN` to the frontend origin. HTTP checks passed for `/health`, the frontend root and `/login`, and CORS preflight. Live API registration, login, and authenticated profile lookup passed with a learner smoke-test account. The hosted database was not seeded. Commit `22eedab` is pushed to `main`, but Render still serves the earlier app; local manual browser checks passed, while hosted behavior for new features is not yet verified.
+The existing demo runs on Render with Neon PostgreSQL. [The Render Blueprint](../render.yaml) describes both app services; the database is provisioned separately. The local Render configuration applies migrations and runs an idempotent demo seed after demo credentials are set as secrets; local changes do not modify the hosted database. Enable seeding only with a dedicated demo database that contains no real users or sensitive data.
 
 This hosting shape is for a capstone demo only. Render Free web services sleep after 15 minutes of inactivity and can take about a minute to resume; Neon Free compute scales to zero after inactivity and has usage limits. Render Free PostgreSQL is not used because those databases expire after 30 days. Do not store real user or sensitive data on this prototype.
 

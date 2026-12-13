@@ -12,4 +12,5 @@ apps/api/AGENTS.md
 apps/api/CLAUDE.md
 apps/api/README.md
 apps/web/README.md
+openshift-secrets.env
 
